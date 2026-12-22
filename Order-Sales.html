@@ -3,7 +3,15 @@
 h1{font-size:20px;color:#0b6b46}input,select,button{font:inherit;padding:10px;border:1px solid #9bb5a9;border-radius:6px;box-sizing:border-box;width:100%;margin:4px 0;background:#fff;color:#14241d}
 button{background:#0b6b46;color:#fff;border:0;font-weight:600}.it{background:#fff;border-left:4px solid #0b6b46;padding:8px 10px;margin:8px 0}
 .r{display:flex;gap:8px;align-items:end}.r label{flex:1;font-size:13px}.x{width:auto;background:#a32d2d}
-footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #0b6b46;padding:10px 12px}</style>
+footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #0b6b46;padding:10px 12px}h1{background:linear-gradient(120deg,#063d2a,#12a06a);color:#fff;padding:18px;border-radius:14px}
+input,select{border-radius:10px}button{border-radius:10px;background:linear-gradient(120deg,#0b6b46,#12a06a)}.it{border-radius:10px;box-shadow:0 2px 8px #0002}
+#lp{position:fixed;inset:0;z-index:9;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:28px;color:#fff;text-align:center;background:radial-gradient(circle at 80% 10%,#1fd18a 0,transparent 45%),radial-gradient(circle at 10% 90%,#0e7c86 0,transparent 50%),#052418}
+#lp[hidden]{display:none}#lp h2{font-size:38px;margin:0;letter-spacing:2px}#lp p{margin:0}
+.kd{display:flex;gap:12px;max-width:420px;width:100%;margin:auto}.kd div{flex:1;background:#ffffff1c;border:1px solid #ffffff40;border-radius:16px;padding:16px 6px}.kd b{display:block;font-size:21px}
+#go{max-width:420px;margin:auto;background:#fff;color:#063d2a;font-size:19px;padding:15px;border-radius:40px;box-shadow:0 8px 30px #1fd18a80}</style>
+<div id="lp"><p id="tgl"></p><h2>ORDER SALES</h2><p id="hai" style="font-size:20px"></p>
+<div class="kd"><div>Jumlah Customer<b id="jo">0</b></div></div>
+<p>Setiap kunjungan adalah peluang. Semangat!</p><button id="go">Mulai Order</button></div>
 <h1>Order Sales</h1>
 <select id="s"><option value="">Pilih sales</option><option>RAJU</option><option>JOSSY</option><option>HAFID</option><option>GC</option></select>
 <input id="t" list="tl" placeholder="Ketik nama toko (toko baru: nama, alamat)"><datalist id="tl"></datalist>
@@ -69,6 +77,11 @@ function antre(){return sibuk||(sibuk=(async()=>{for(const x of H.filter(x=>!x.o
 try{const r=await fetch('https://gzodtnipurkaijshkeis.supabase.co/rest/v1/orders',{method:'POST',signal:c.signal,headers:{apikey:'sb_publishable_Zk5D5U1vc95eB0ZhGq-bSw_p76MJo7W','Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(x.data)});x.ok=r.ok||r.status==409;if(x.ok&&x.tunda)pop('✔ TERKIRIM\nOrder tertunda untuk '+x.data.toko+' sudah masuk ke kantor.')}catch(e){}
 if(!x.ok)x.tunda=true;
 clearTimeout(t);simpan();riwayat();if(!x.ok)break}})().finally(()=>sibuk=null))}
+function sambut(){const n=new Date(),j=n.getHours(),sl=$('s').value,h=H.filter(x=>(!sl||x.data.sales==sl)&&new Date(x.data.dibuat).toDateString()==n.toDateString());
+$('tgl').textContent=n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+$('hai').textContent='Selamat '+(j<11?'pagi':j<15?'siang':j<18?'sore':'malam')+(sl?', '+sl:'')+'!';
+$('jo').textContent=C.filter(c=>!sl||sl=='GC'||c[3].includes(sl)).length}
+sambut();$('go').onclick=()=>$('lp').hidden=true;
 riwayat();antre();addEventListener('online',antre);setInterval(antre,60000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></html>
