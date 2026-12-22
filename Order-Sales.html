@@ -3,13 +3,13 @@
 h1{font-size:20px;color:#0b6b46}input,select,button{font:inherit;padding:10px;border:1px solid #9bb5a9;border-radius:6px;box-sizing:border-box;width:100%;margin:4px 0;background:#fff;color:#14241d}
 button{background:#0b6b46;color:#fff;border:0;font-weight:600}.it{background:#fff;border-left:4px solid #0b6b46;padding:8px 10px;margin:8px 0}
 .r{display:flex;gap:8px;align-items:end}.r label{flex:1;font-size:13px}.x{width:auto;background:#a32d2d}
-footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #0b6b46;padding:10px 12px}h1{background:linear-gradient(120deg,#063d2a,#12a06a);color:#fff;padding:18px;border-radius:14px}
+footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #0b6b46;padding:10px 12px}h1{background:linear-gradient(120deg,#063d2a,#12a06a);color:#fff;padding:7px 14px;border-radius:10px;margin:0 0 6px}
 input,select{border-radius:10px}button{border-radius:10px;background:linear-gradient(120deg,#0b6b46,#12a06a)}.it{border-radius:10px;box-shadow:0 2px 8px #0002}
 #lp{position:fixed;inset:0;z-index:9;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:28px;color:#fff;text-align:center;background:radial-gradient(circle at 80% 10%,#1fd18a 0,transparent 45%),radial-gradient(circle at 10% 90%,#0e7c86 0,transparent 50%),#052418}
 #lp[hidden]{display:none}#lp h2{font-size:38px;margin:0;letter-spacing:2px}#lp p{margin:0}
 .kd{display:flex;gap:12px;max-width:420px;width:100%;margin:auto}.kd div{flex:1;background:#ffffff1c;border:1px solid #ffffff40;border-radius:16px;padding:16px 6px}.kd b{display:block;font-size:21px}
 #go{max-width:420px;margin:auto;background:#fff;color:#063d2a;font-size:19px;padding:15px;border-radius:40px;box-shadow:0 8px 30px #1fd18a80}
-@media (max-width:600px){body{font-size:14px;padding:8px 8px 170px}h1{font-size:17px;padding:12px}input,select,button{padding:8px}.r label{font-size:12px}
+@media (max-width:600px){body{font-size:14px;padding:8px 8px 170px}h1{font-size:16px;padding:6px 12px}input,select,button{padding:8px}.r label{font-size:12px}
 #lp{gap:12px;padding:20px}#lp h2{font-size:26px;letter-spacing:1px}#hai{font-size:16px!important}.kd div{padding:10px 6px}.kd b{font-size:18px}#go{font-size:16px;padding:11px}
 footer{padding:8px 10px}#pt{font-size:15px!important}}
 @supports (-webkit-touch-callout:none){input,select{font-size:16px}}
@@ -19,11 +19,11 @@ footer{padding:8px 10px}#pt{font-size:15px!important}}
 <p>Setiap kunjungan adalah peluang. Semangat!</p><button id="go">Mulai Order</button></div>
 <h1>Order Sales</h1>
 <select id="s"><option value="">Pilih sales</option><option>RAJU</option><option>JOSSY</option><option>HAFID</option><option>GC</option></select>
-<input id="t" list="tl" placeholder="Ketik nama toko (toko baru: nama, alamat)"><datalist id="tl"></datalist>
+<input id="t" list="tl" placeholder="Klik untuk pilih Toko atau Tulis baru (nama,alamat)"><datalist id="tl"></datalist>
 <label><input id="all" type="checkbox" style="width:auto"> Tampilkan toko sales lain</label>
-<select id="p"><option>Tempo</option><option>Cash</option></select>
-<select id="kat"><option value="">Semua kategori</option><option>Minyak</option><option>Rupa Rupa</option></select>
-<input id="b" list="bl" placeholder="Ketik nama barang untuk menambah"><datalist id="bl"></datalist>
+<select id="p"><option value="" disabled selected hidden>Pilih Pembayaran</option><option>Tempo</option><option>Cash</option></select>
+<select id="kat"><option value="">Pilih Kategori</option><option>Minyak</option><option>Rupa Rupa</option></select>
+<input id="b" list="bl" placeholder="Pilih Produk"><datalist id="bl"></datalist>
 <div id="l"></div>
 <input id="c" placeholder="Catatan (opsional)">
 <label><input id="pakai" type="checkbox" style="width:auto"> Kirim juga salinan lewat WhatsApp</label>
@@ -63,11 +63,11 @@ $('s').onchange=()=>{put('s',$('s').value);$('t').value='';$('all').checked=fals
 $('wa').onchange=()=>put('wa',$('wa').value);
 $('k').onclick=async()=>{const wa=$($('tuj').value).value.replace(/\D/g,'').replace(/^0/,'62');
 const it=O.filter(o=>o.q>0);
-if(!$('s').value||!$('t').value.trim()||!it.length){$('k').textContent='Lengkapi sales, toko, barang';setTimeout(()=>$('k').textContent='Kirim ke kantor',2500);return}
+if(!$('s').value||!$('t').value.trim()||!$('p').value||!it.length){$('k').textContent='Lengkapi sales, toko, bayar, barang';setTimeout(()=>$('k').textContent='Kirim ke kantor',2500);return}
 const m=['ORDER '+new Date().toLocaleString('id-ID'),'Sales: '+$('s').value,'Toko: '+$('t').value+(C.some(c=>label(c)==$('t').value)?'':' (TOKO BARU)'),'Bayar: '+$('p').value,'',
 ...it.map((o,i)=>(i+1)+'. '+o.n+(o.baru?' (BARANG BARU)':'')+(o.h?'':' - harga belum diisi')+'\n   '+o.q+' '+o.u+' x '+rp(o.h)+(dis(o)?' (diskon '+rp(dis(o))+')':'')+' = '+rp(o.q*(o.h-dis(o)))),'',...(potong()?['Harga '+rp(total()+potong()),'Diskon -'+rp(potong()),'TOTAL (sudah potong diskon) '+rp(total())]:['TOTAL (tanpa diskon) '+rp(total())]),$('c').value?'Catatan: '+$('c').value:''].join('\n');
 const data={uid:Date.now()+'-'+Math.random().toString(36).slice(2),dibuat:new Date().toISOString(),sales:$('s').value,toko:$('t').value.trim(),bayar:$('p').value,total:total(),catatan:$('c').value,barang:it.map(o=>({nama:o.n,satuan:o.u,jumlah:o.q,harga:o.h,diskon:dis(o)}))};
-H.unshift({data,ok:false});simpan();sambut();O=[];$('t').value=$('c').value='';draw();riwayat();
+H.unshift({data,ok:false});simpan();sambut();O=[];$('t').value=$('c').value=$('p').value='';draw();riwayat();
 $('st').textContent='Order tersimpan di HP, sedang dikirim...';await antre();
 const sampai=H.find(x=>x.data.uid==data.uid).ok;$('st').textContent=sampai?'Order sudah masuk ke aplikasi kantor.':'Belum terkirim. Akan dicoba lagi otomatis.';
 if(!($('pakai').checked&&wa))pop(sampai?'✔ TERKIRIM\nOrder sudah masuk ke kantor.':'⚠ BELUM TERKIRIM\nOrder tersimpan di HP. Jangan input ulang.\nBiarkan aplikasi terbuka, order dikirim otomatis saat ada sinyal.');
