@@ -3,15 +3,27 @@
 input,button{font:inherit;padding:9px;margin:4px 4px 4px 0;border-radius:6px;border:1px solid #9bb5a9}button{background:#0b6b46;color:#fff;border:0}
 .o{background:#fff;border-left:5px solid #c77700;padding:16px;margin:16px 0;white-space:pre-wrap;line-height:2;word-spacing:4px;letter-spacing:.3px}.o.ok{border-color:#0b6b46;opacity:.7}</style>
 <h1>Order Masuk</h1>
-<p id="st"></p><div id="l"></div>
+<label>Tanggal <input id="tg" type="date"></label> <label>Sales <select id="fs" style="font:inherit;padding:9px"><option value="">Semua</option><option>RAJU</option><option>JOSSY</option><option>HAFID</option><option>GC</option></select></label> <button id="dl">Unduh Excel (CSV)</button>
+<p id="st"></p><div id="rk" style="background:#fff;padding:12px;white-space:pre-wrap;line-height:1.8"></div><div id="l"></div>
 <script>
 const U='https://gzodtnipurkaijshkeis.supabase.co',K='sb_publishable_Zk5D5U1vc95eB0ZhGq-bSw_p76MJo7W',$=i=>document.getElementById(i),rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
 async function api(q,opt={}){const r=await fetch(U+'/rest/v1/orders'+q,{...opt,headers:{apikey:K,'Content-Type':'application/json'}});if(!r.ok)throw r.status;return r}
-async function load(){try{const a=await(await api('?select=*&order=dibuat.desc&limit=100')).json();
-$('st').textContent=a.filter(o=>o.status=='baru').length+' order baru (100 terakhir). Diperbarui '+new Date().toLocaleTimeString('id-ID');
-$('l').replaceChildren(...a.map(o=>{const d=document.createElement('div');d.className='o'+(o.status=='baru'?'':' ok');
-d.textContent=[new Date(o.dibuat).toLocaleString('id-ID')+' | '+o.sales,o.toko+' ('+o.bayar+')',...(Array.isArray(o.barang)?o.barang:[]).map(b=>'- '+b.nama+': '+b.jumlah+' '+b.satuan+' x '+rp(b.harga)+(b.diskon?' diskon '+rp(b.diskon):'')),'Total '+rp(o.total),o.catatan?'Catatan: '+o.catatan:''].filter(Boolean).join('\n')+'\n';
-if(o.status=='baru'){const b=document.createElement('button');b.textContent='Tandai diproses';b.onclick=async()=>{try{await api('?id=eq.'+o.id,{method:'PATCH',body:'{"status":"diproses"}'});load()}catch(e){$('st').textContent='Gagal menyimpan.'}};d.append(b)}return d}))}
+let A=[];const hari=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const brg=o=>Array.isArray(o.barang)?o.barang:[];
+async function load(){const tg=$('tg').value;if(!tg)return;const a=new Date(tg+'T00:00:00'),z=new Date(a);z.setDate(z.getDate()+1);
+try{const x=await(await api('?select=*&dibuat=gte.'+a.toISOString()+'&dibuat=lt.'+z.toISOString()+'&order=dibuat.desc&limit=1000')).json();if(tg!=$('tg').value)return;A=x;tampil()}
 catch(e){$('st').textContent='Gagal memuat order. Cek koneksi ('+(e.message||e)+').'}}
-load();setInterval(load,30000);
+const pilih=()=>A.filter(o=>!$('fs').value||o.sales==$('fs').value);
+function tampil(){const a=pilih();
+$('st').textContent=a.length+' order, '+a.filter(o=>o.status=='baru').length+' belum diproses. Diperbarui '+new Date().toLocaleTimeString('id-ID');
+const g={};a.forEach(o=>{const r=g[o.sales]||(g[o.sales]={n:0,t:0});r.n++;r.t+=Number(o.total)});
+$('rk').textContent=Object.entries(g).map(([k,v])=>k+': '+v.n+' order, '+rp(v.t)).concat('TOTAL: '+rp(a.reduce((t,o)=>t+Number(o.total),0))).join('\n');
+$('l').replaceChildren(...a.map(o=>{const d=document.createElement('div'),baru=o.status=='baru';d.className='o'+(baru?'':' ok');if(!baru){d.style.opacity=1;d.style.background='#dcefe4'}
+d.textContent=[baru?'BELUM DIPROSES':'✔ SUDAH DIPROSES',new Date(o.dibuat).toLocaleString('id-ID')+' | '+o.sales,o.toko+' ('+o.bayar+')',...brg(o).map(b=>'- '+b.nama+': '+b.jumlah+' '+b.satuan+' x '+rp(b.harga)+(b.diskon?' diskon '+rp(b.diskon):'')),'Total '+rp(o.total),o.catatan?'Catatan: '+o.catatan:''].filter(Boolean).join('\n')+'\n';
+if(baru){const b=document.createElement('button');b.textContent='Tandai diproses';b.onclick=async()=>{try{await api('?id=eq.'+o.id,{method:'PATCH',body:'{"status":"diproses"}'});load()}catch(e){$('st').textContent='Gagal menyimpan.'}};d.append(b)}return d}))}
+$('dl').onclick=()=>{const q=v=>{let t=String(v??'');if(typeof v=='string'&&/^[=+\-@]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
+const r=[['Waktu','Sales','Toko','Bayar','Barang','Jumlah','Satuan','Harga','Diskon','Subtotal','Status','Catatan']];
+pilih().forEach(o=>brg(o).forEach(b=>r.push([new Date(o.dibuat).toLocaleString('id-ID'),o.sales,o.toko,o.bayar,b.nama,+b.jumlah,b.satuan,+b.harga,+b.diskon,b.jumlah*(b.harga-b.diskon),o.status,o.catatan])));
+const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\ufeff'+r.map(x=>x.map(q).join(';')).join('\r\n')],{type:'text/csv'}));l.download='order-'+$('tg').value+'.csv';l.click()};
+$('tg').value=hari(new Date());$('tg').onchange=load;$('fs').onchange=tampil;load();setInterval(load,30000);
 </script></html>
