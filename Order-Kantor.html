@@ -1,15 +1,22 @@
 <!DOCTYPE html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order Masuk</title>
-<style>body{font:15px system-ui,sans-serif;margin:0 auto;max-width:800px;padding:12px;background:#f3f7f5;color:#14241d}h1{color:#0b6b46;font-size:20px}
-input,button{font:inherit;padding:9px;margin:4px 4px 4px 0;border-radius:6px;border:1px solid #9bb5a9}button{background:#0b6b46;color:#fff;border:0}
-.o{background:#fff;border-left:5px solid #c77700;padding:16px;margin:16px 0;white-space:pre-wrap;line-height:2;word-spacing:4px;letter-spacing:.3px}.o.ok{border-color:#0b6b46;opacity:.7}td,th{border:1px solid #9bb5a9;padding:5px 8px;text-align:left;background:#fff}table{border-collapse:collapse;width:100%}nav .on,#sub .on{background:#c77700}</style>
+<style>*{box-sizing:border-box}body{font:15px/1.5 system-ui,"Segoe UI",sans-serif;margin:0 auto;max-width:1280px;padding:0 20px 32px;background:#eef2f0;color:#14241d}[hidden]{display:none!important}
+h1{margin:0 -20px;padding:16px 20px;background:#0b4d34;color:#fff;font-size:21px}
+nav{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid #cfdcd5;margin-bottom:16px}nav button{background:none;color:#4a6257;border:0;border-bottom:3px solid transparent;border-radius:0;padding:14px 18px;margin:0 0 -2px;white-space:nowrap;font-weight:600}nav .on{color:#0b4d34;border-bottom-color:#c77700}
+input,select,button{font:inherit;padding:9px 14px;margin:4px 6px 4px 0;border-radius:8px;border:1px solid #b7cabf;background:#fff;color:inherit}button{background:#0b6b46;border-color:#0b6b46;color:#fff;cursor:pointer}
+:focus-visible{outline:3px solid #c77700;outline-offset:1px}#cari{width:min(420px,100%)}#sub button{background:#fff;color:#0b4d34;border-radius:20px}#sub .on{background:#0b4d34;color:#fff}
+.tw{overflow:auto;max-height:70vh;background:#fff;border:1px solid #cfdcd5;border-radius:10px}table{border-collapse:collapse;width:100%}th,td{padding:8px 12px;text-align:left;border-bottom:1px solid #e3ebe7}th{position:sticky;top:0;background:#e2ede7;color:#0b4d34;font-size:13px}tbody tr:nth-child(even),tr:nth-child(odd){background:#f8faf9}tr:hover{background:#fdf3e3}
+td button{background:#fff;color:#0b6b46;padding:4px 12px;margin:2px 0;font-size:13px}
+#tb.produk td:nth-child(n+4),#tb.produk th:nth-child(n+4){text-align:right;font-variant-numeric:tabular-nums}td:first-child,th:first-child{width:1%;white-space:nowrap}
+.o{background:#fff;border-left:5px solid #c77700;border-radius:10px;padding:16px;margin:16px 0;white-space:pre-wrap;line-height:1.9}.o.ok{border-color:#0b6b46;opacity:.7}
+dialog{border:0;border-radius:14px;padding:22px;box-shadow:0 16px 50px #0005}dialog::backdrop{background:#0b241a88}#ef label{font-size:13px;color:#4a6257}</style>
 <h1>Order Kantor</h1>
 <nav><button data-t="order">Order Masuk</button><button data-t="produk">Produk &amp; Harga</button><button data-t="customer">Customer</button><button data-t="wa">No. WhatsApp</button></nav>
 <section id="t-order">
 <label>Tanggal <input id="tg" type="date"></label> <label>Sales <select id="fs" style="font:inherit;padding:9px"><option value="">Semua</option><option>RAJU</option><option>JOSSY</option><option>HAFID</option><option>GC</option><option>PARIMIN</option></select></label> <button id="dl">Unduh Excel (CSV)</button>
 <p id="st"></p><div id="rk" style="background:#fff;padding:12px;white-space:pre-wrap;line-height:1.8"></div><div id="l"></div></section>
 <section id="t-wa" hidden><p>Nomor ini dipakai di semua HP sales.</p><p><input id="w1" inputmode="tel" placeholder="No. WhatsApp 1"></p><p><input id="w2" inputmode="tel" placeholder="No. WhatsApp 2 (opsional)"></p><button id="ws">Simpan nomor</button><p id="wi"></p></section>
-<section id="t-master" hidden><p><label>Upload Excel <input id="up" type="file" accept=".xlsx,.xls,.csv"></label></p><p id="sub" hidden><button data-s="">Semua Customer</button><button data-s="campur">Sales Campur</button></p><input id="cari" placeholder="Cari..."> <button id="tambah">+ Tambah</button><p id="ms"></p><div style="overflow:auto"><table id="tb"></table></div></section>
-<dialog id="ed" style="width:min(420px,90vw);border:1px solid #9bb5a9;border-radius:8px"><div id="ef"></div><p id="em" style="color:#b00020"></p><button id="es">Simpan</button><button id="eh" style="background:#b00020">Hapus</button><button id="eb" style="background:#667">Batal</button></dialog>
+<section id="t-master" hidden><p><label>Upload Excel <input id="up" type="file" accept=".xlsx,.xls,.csv"></label></p><p id="sub" hidden><button data-s="">Semua Customer</button><button data-s="campur">Sales Campur</button></p><input id="cari" placeholder="Cari..."> <button id="tambah">+ Tambah</button><p id="ms"></p><div class="tw"><table id="tb"></table></div></section>
+<dialog id="ed" style="width:min(440px,92vw)"><div id="ef"></div><p id="em" style="color:#b00020"></p><button id="es">Simpan</button><button id="eh" style="background:#b00020">Hapus</button><button id="eb" style="background:#667">Batal</button></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 const U='https://gzodtnipurkaijshkeis.supabase.co',K='sb_publishable_Zk5D5U1vc95eB0ZhGq-bSw_p76MJo7W',$=i=>document.getElementById(i),rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
@@ -46,9 +53,9 @@ $('tb').replaceChildren(tr('th',['Kode','Toko','Perbedaan']),...f.map(([k,a])=>{
 const isi=(beda.length?beda:['Data sama persis']).map(v=>sel('div',v));
 a.forEach(x=>{const b=document.createElement('button'),v=[x[0],x[1],x[2],x[3].join(', ')];b.textContent='Edit '+(v[3]||'-')+' · '+v[2];b.onclick=()=>buka(x,v);isi.push(sel('div',b))});
 return tr('td',[k,[...new Set(a.map(x=>x[1]))].join(' / '),isi])}))}
-function daftar(){if(tab=='order')return;$('sub').hidden=tab!='customer';$('sub').querySelectorAll('button').forEach(b=>b.className=b.dataset.s==sub?'on':'');if(tab=='wa'){$('w1').value=M.wa[0]||'';$('w2').value=M.wa[1]||'';return}const q=$('cari').value.toLowerCase();if(tab=='customer'&&sub)return campur(q);const r=baris(tab).map((x,i)=>[x,M[tab][i]]).filter(p=>p[0].join(' ').toLowerCase().includes(q));
+function daftar(){if(tab=='order')return;$('tb').className=sub&&tab=='customer'?'campur':tab;$('sub').hidden=tab!='customer';$('sub').querySelectorAll('button').forEach(b=>b.className=b.dataset.s==sub?'on':'');if(tab=='wa'){$('w1').value=M.wa[0]||'';$('w2').value=M.wa[1]||'';return}const q=$('cari').value.toLowerCase();if(tab=='customer'&&sub)return campur(q);const r=baris(tab).map((x,i)=>[x,M[tab][i]]).filter(p=>p[0].join(' ').toLowerCase().includes(q));
 $('ms').textContent=M[tab].length?r.length+' dari '+M[tab].length+' data':'Belum ada data. Silakan upload Excel.';
-$('tb').replaceChildren(...[[KOL[tab]],...r].map(([x,asli],i)=>{const tr=document.createElement('tr');tr.append(...x.map(v=>{const c=document.createElement(i?'td':'th');c.textContent=v;return c}));
+$('tb').replaceChildren(...[[KOL[tab]],...r].map(([x,asli],i)=>{const tr=document.createElement('tr');tr.append(...x.map(v=>{const c=document.createElement(i?'td':'th');c.textContent=i&&tab=='produk'&&typeof v=='number'&&v?v.toLocaleString('id-ID'):v;return c}));
 const c=document.createElement(i?'td':'th');if(i){const e=document.createElement('button');e.textContent='Edit';e.onclick=()=>buka(asli,x);c.append(e)}tr.prepend(c);return tr}))}
 let E=null;
 function buka(asli,isi){E={j:tab,asli};$('em').textContent='';$('eh').hidden=!asli;
