@@ -3,7 +3,7 @@
 h1{margin:0 -20px;padding:16px 20px;background:#0b4d34;color:#fff;font-size:21px}
 nav{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid #cfdcd5;margin-bottom:16px}nav button{background:none;color:#4a6257;border:0;border-bottom:3px solid transparent;border-radius:0;padding:14px 18px;margin:0 0 -2px;white-space:nowrap;font-weight:600}nav .on{color:#0b4d34;border-bottom-color:#c77700}
 input,select,button{font:inherit;padding:9px 14px;margin:4px 6px 4px 0;border-radius:8px;border:1px solid #b7cabf;background:#fff;color:inherit}button{background:#0b6b46;border-color:#0b6b46;color:#fff;cursor:pointer}
-:focus-visible{outline:3px solid #c77700;outline-offset:1px}.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:12px}.bar input,.bar button,.bar select{margin:0}#bu{margin-left:auto;display:flex;padding:11px}#cari{flex:1;min-width:140px;max-width:220px}#sub{display:flex;gap:6px}#sub button{background:#fff;color:#0b4d34;border-radius:20px}#sub .on{background:#0b4d34;color:#fff}
+:focus-visible{outline:3px solid #c77700;outline-offset:1px}.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:12px}.bar input,.bar button,.bar select{margin:0}#bu{margin-left:auto;display:flex;padding:11px}#cari{flex:1;min-width:140px;max-width:220px}#sub,#sb{display:flex;flex-wrap:wrap;gap:6px}#sb b{display:inline-block;min-width:20px;margin-left:7px;padding:0 6px;border-radius:10px;background:#c77700;color:#fff;font-size:12px}#dl{margin-left:auto;display:flex;padding:11px}#sub button,#sb button{background:#fff;color:#0b4d34;border-radius:20px}#sub .on,#sb .on{background:#0b4d34;color:#fff}
 .tw{overflow:auto;max-height:70vh;background:#fff;border:1px solid #cfdcd5;border-radius:10px}table{border-collapse:collapse;width:100%}th,td{padding:8px 12px;text-align:left;border-bottom:1px solid #e3ebe7}th{position:sticky;top:0;background:#e2ede7;color:#0b4d34;font-size:13px}tbody tr:nth-child(even),tr:nth-child(odd){background:#f8faf9}tr:hover{background:#fdf3e3}
 td button{background:#fff;color:#0b6b46;padding:4px 12px;margin:2px 0;font-size:13px}
 #tb.produk td:nth-child(n+4),#tb.produk th:nth-child(n+4){text-align:right;font-variant-numeric:tabular-nums}td:first-child,th:first-child{width:1%;white-space:nowrap}
@@ -581,7 +581,7 @@ addEventListener('hashchange',atur);atur()})();
 <h1>Order Kantor</h1>
 <nav><button data-t="order">Order Masuk</button><button data-t="produk">Produk &amp; Harga</button><button data-t="customer">Customer</button><button data-t="wa">No. WhatsApp</button></nav>
 <section id="t-order">
-<label>Tanggal <input id="tg" type="date"></label> <label>Sales <select id="fs" style="font:inherit;padding:9px"><option value="">Semua</option><option>RAJU</option><option>JOSSY</option><option>HAFID</option><option>GC</option><option>PARIMIN</option></select></label> <button id="dl">Unduh Excel (CSV)</button>
+<div class="bar"><label>Tanggal <input id="tg" type="date"></label><span id="sb" aria-label="Sales"></span><input id="fs" type="hidden"><button id="dl" title="Unduh Excel (CSV)" aria-label="Unduh Excel (CSV)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M4 16v4h16v-4"/></svg></button></div>
 <p id="st"></p><div id="rk" style="background:#fff;padding:12px;white-space:pre-wrap;line-height:1.8"></div><div id="l"></div></section>
 <section id="t-wa" hidden><p>Nomor ini dipakai di semua HP sales.</p><p><input id="w1" inputmode="tel" placeholder="No. WhatsApp 1"></p><p><input id="w2" inputmode="tel" placeholder="No. WhatsApp 2 (opsional)"></p><button id="ws">Simpan nomor</button><p id="wi"></p></section>
 <section id="t-master" hidden><div class="bar"><span id="sub" hidden><button data-s="">Semua Customer</button><button data-s="campur">Sales Campur</button></span><select id="kat" aria-label="Kategori"><option value="">Pilih Kategori</option><option>Minyak</option><option>Rupa Rupa</option></select><input id="cari" placeholder="Cari..."> <button id="tambah">+ Tambah</button><span id="ms"></span><button id="bu" title="Upload Excel" aria-label="Upload Excel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg></button></div><div class="tw"><table id="tb"></table></div></section>
@@ -597,7 +597,10 @@ async function load(){const tg=$('tg').value;if(!tg)return;const a=new Date(tg+'
 try{const x=await(await api('?select=*&dibuat=gte.'+a.toISOString()+'&dibuat=lt.'+z.toISOString()+'&order=dibuat.desc&limit=1000')).json();if(tg!=$('tg').value)return;A=x;tampil()}
 catch(e){$('st').textContent='Gagal memuat order. Cek koneksi ('+(e.message||e)+').'}}
 const pilih=()=>A.filter(o=>!$('fs').value||o.sales==$('fs').value);
-function tampil(){const a=pilih();
+function tombolSales(){const n={};A.forEach(o=>n[o.sales]=(n[o.sales]||0)+1);
+$('sb').replaceChildren(...['',...new Set(['RAJU','JOSSY','HAFID','GC','PARIMIN',...Object.keys(n)])].map(k=>{const b=document.createElement('button'),j=k?n[k]:A.length;b.textContent=k||'Semua';b.className=$('fs').value==k?'on':'';b.setAttribute('aria-pressed',$('fs').value==k);
+if(j){const c=document.createElement('b');c.textContent=j;b.append(c)}b.onclick=()=>{$('fs').value=k;tampil()};return b}))}
+function tampil(){tombolSales();const a=pilih();
 $('st').textContent=a.length+' order, '+a.filter(o=>o.status=='baru').length+' belum diproses. Diperbarui '+new Date().toLocaleTimeString('id-ID');
 const g={};a.forEach(o=>{const r=g[o.sales]||(g[o.sales]={n:0,t:0});r.n++;r.t+=Number(o.total)});
 $('rk').textContent=Object.entries(g).map(([k,v])=>k+': '+v.n+' order, '+rp(v.t)).concat('TOTAL: '+rp(a.reduce((t,o)=>t+Number(o.total),0))).join('\n');
@@ -608,7 +611,7 @@ $('dl').onclick=()=>{const q=v=>{let t=String(v??'');if(typeof v=='string'&&/^[=
 const r=[['Waktu','Sales','Toko','Bayar','Barang','Jumlah','Satuan','Harga','Diskon','Subtotal','Status','Catatan']];
 pilih().forEach(o=>brg(o).forEach(b=>r.push([new Date(o.dibuat).toLocaleString('id-ID'),o.sales,o.toko,o.bayar,b.nama,+b.jumlah,b.satuan,+b.harga,+b.diskon,b.jumlah*(b.harga-b.diskon),o.status,o.catatan])));
 const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\ufeff'+r.map(x=>x.map(q).join(';')).join('\r\n')],{type:'text/csv'}));l.download='order-'+$('tg').value+'.csv';l.click()};
-$('tg').value=hari(new Date());$('tg').onchange=load;$('fs').onchange=tampil;load();setInterval(load,30000);
+$('tg').value=hari(new Date());$('tg').onchange=load;tombolSales();load();setInterval(load,30000);
 
 const KOL={produk:['Nama','Satuan','Harga Utama','Harga Lain 1','Harga Lain 2','Harga Lain 3','Harga Lain 4','Diskon'],customer:['Kode','Nama','Alamat','Sales']};
 let tab='order',M={produk:[],customer:[],wa:[]};
