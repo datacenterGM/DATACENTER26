@@ -21,9 +21,11 @@ h1{font-size:14px!important;padding:3px 12px!important;border-radius:8px}#k{padd
 #net{color:#00ffaa;font-weight:700}#net:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;margin-right:6px;vertical-align:1px;animation:kedip 1.2s infinite}
 #net.off{color:#ff5c5c}@keyframes kedip{50%{opacity:.15}}
 .num{margin-top:8px!important;font-size:11px;color:#7dffd4}#jo{font-size:22px;font-weight:400;color:#e9fff8;margin-right:5px}
-.qt{margin-top:14px!important;padding:12px 14px;border-radius:14px;background:#ffffff09;border:1px solid #ffffff14;border-left:3px solid #00ffaa;font-size:12.5px;color:#c9f7e8}
+.qt{margin-top:38px!important;padding:12px 14px;border-radius:14px;background:#ffffff09;border:1px solid #ffffff14;border-left:3px solid #00ffaa;font-size:12.5px;color:#c9f7e8}
 #lp #go{margin:0;padding:12px;border-radius:14px;background:linear-gradient(90deg,#00f5a0,#00d9f5);color:#021a14;font-size:14.5px;font-weight:700;box-shadow:0 6px 20px #00f5a047}
-.pl{margin-top:10px!important;text-align:center;font-size:11.5px;color:#7fcbb4}.pl:has(#pasang[hidden]){display:none}
+.pl{margin-top:min(93px,14vh)!important;text-align:center;font-size:11.5px;color:#7fcbb4}.pl:has(#pasang[hidden]){visibility:hidden}
+#lp .brand{margin-top:12px;text-align:center;font:700 9px/11px Arial,sans-serif;color:#c4c0f0}
+#lp .sh{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 #lp #pasang{width:auto;margin:0;padding:0;background:none;border:0;font-size:inherit;font-weight:400;color:#6fffd3;text-decoration:underline}
 .hd{display:flex;gap:8px;align-items:stretch;margin-bottom:6px}.hd h1{flex:1;margin:0;display:flex;align-items:center}.hd select{width:50%;margin:0}#l{min-height:18vh}
 </style>
@@ -32,7 +34,7 @@ h1{font-size:14px!important;padding:3px 12px!important;border-radius:8px}#k{padd
 <p id="tgl"></p><p id="hai"></p><h2>ORDER SALES</h2>
 <div class="hud"><div class="ct"><span>CUSTOMER ORDER HARI INI</span><span id="net" role="status">LIVE</span></div><p class="num"><b id="jo">0</b>order</p></div>
 <p class="qt">✨ Setiap kunjungan adalah peluang. Semangat!</p></div>
-<div><button id="go">⚡ Mulai Order</button><p class="pl">atau <button id="pasang" hidden>pasang di layar utama</button> untuk akses cepat</p></div></div></div>
+<div><button id="go">⚡ Mulai Order</button><p class="pl">atau <button id="pasang" hidden>pasang di layar utama</button> untuk akses cepat</p><p class="brand">Gajah Mas sales order application</p></div></div></div>
 <div class="hd"><h1>Order Sales</h1><select id="s"><option value="">Pilih sales</option><option>RAJU</option><option>JOSSY</option><option>HAFID</option><option>GC</option></select></div>
 <div style="display:flex;gap:8px;align-items:center"><input id="t" list="tl" placeholder="Klik Pilih Toko/tulis Baru"><button type="button" id="ht" class="x" aria-label="Hapus nama toko" style="padding:8px 14px">✕</button></div><datalist id="tl"></datalist>
 <label><input id="all" type="checkbox" style="width:auto"> Tampilkan semua Toko/Customer</label>
