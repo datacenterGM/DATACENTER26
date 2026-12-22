@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order Sales</title>
+<!DOCTYPE html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order Sales</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b6b46"><link rel="apple-touch-icon" href="icon-192.png">
 <style>body{font:16px system-ui,sans-serif;margin:0;padding:12px 12px 230px;background:#f3f7f5;color:#14241d}
 h1{font-size:20px;color:#0b6b46}input,select,button{font:inherit;padding:10px;border:1px solid #9bb5a9;border-radius:6px;box-sizing:border-box;width:100%;margin:4px 0;background:#fff;color:#14241d}
 button{background:#0b6b46;color:#fff;border:0;font-weight:600}.it{background:#fff;border-left:4px solid #0b6b46;padding:8px 10px;margin:8px 0}
@@ -16,7 +16,7 @@ footer{padding:8px 10px}#pt{font-size:15px!important}}
 </style>
 <div id="lp"><p id="tgl"></p><h2>ORDER SALES</h2><p id="hai" style="font-size:20px"></p>
 <div class="kd"><div>Customer Order Hari Ini<b id="jo">0</b></div></div>
-<p>Setiap kunjungan adalah peluang. Semangat!</p><button id="go">Mulai Order</button></div>
+<p>Setiap kunjungan adalah peluang. Semangat!</p><button id="go">Mulai Order</button><button id="pasang" hidden style="width:auto;margin:auto">Pasang di layar utama</button></div>
 <h1>Order Sales</h1>
 <select id="s"><option value="">Pilih sales</option><option>RAJU</option><option>JOSSY</option><option>HAFID</option><option>GC</option></select>
 <input id="t" list="tl" placeholder="Klik untuk pilih Toko atau Tulis baru (nama,alamat)"><datalist id="tl"></datalist>
@@ -100,4 +100,6 @@ function pakai(M){if(M.produk&&M.produk.length){P.splice(0,P.length,...M.produk)
 if(M.customer&&M.customer.length){C.splice(0,C.length,...M.customer);toko();sambut()}}
 try{pakai(JSON.parse(get('master'))||{})}catch(e){}
 fetch('https://gzodtnipurkaijshkeis.supabase.co/rest/v1/master?select=jenis,data',{headers:{apikey:'sb_publishable_Zk5D5U1vc95eB0ZhGq-bSw_p76MJo7W'}}).then(r=>r.ok?r.json():[]).then(a=>{if(!a.length)return;const M=Object.fromEntries(a.map(x=>[x.jenis,x.data]));put('master',JSON.stringify(M));pakai(M)}).catch(()=>{});
+let ajak;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ajak=e;$('pasang').hidden=false});
+$('pasang').onclick=()=>{ajak.prompt();$('pasang').hidden=true};
 </script></html>
