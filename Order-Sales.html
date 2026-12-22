@@ -20,8 +20,8 @@ h1{font-size:14px!important;padding:3px 12px!important;border-radius:8px}#k{padd
 <p>Setiap kunjungan adalah peluang. Semangat!</p><button id="go">Mulai Order</button><button id="pasang" hidden style="width:auto;margin:auto">Pasang di layar utama</button></div>
 <h1>Order Sales</h1>
 <select id="s"><option value="">Pilih sales</option><option>RAJU</option><option>JOSSY</option><option>HAFID</option><option>GC</option></select>
-<input id="t" list="tl" placeholder="Klik untuk pilih Toko atau Tulis baru (nama,alamat)"><datalist id="tl"></datalist>
-<label><input id="all" type="checkbox" style="width:auto"> Tampilkan toko sales lain</label>
+<div style="display:flex;gap:8px;align-items:center"><input id="t" list="tl" placeholder="Klik untuk pilih Toko atau Tulis baru (nama,alamat)"><button type="button" id="ht" class="x" aria-label="Hapus nama toko" style="padding:8px 14px">✕</button></div><datalist id="tl"></datalist>
+<label><input id="all" type="checkbox" style="width:auto"> Tampilkan semua Toko/Customer</label>
 <select id="p"><option value="" disabled selected hidden>Pilih Pembayaran</option><option>Tempo</option><option>Cash</option></select>
 <select id="kat"><option value="">Pilih Kategori</option><option>Minyak</option><option>Rupa Rupa</option></select>
 <input id="b" list="bl" placeholder="Pilih Produk"><datalist id="bl"></datalist>
@@ -61,6 +61,7 @@ $('b').onchange=()=>{const x=P.find(x=>pl(x)==$('b').value);if(!x)return;O.push(
 $('s').value=get('s');$('wa').value=get('wa');$('wa2').value=get('wa2');$('tuj').value=get('tuj')||'wa';
 $('wa2').onchange=()=>put('wa2',$('wa2').value);$('tuj').onchange=()=>put('tuj',$('tuj').value);toko();
 $('all').onchange=toko;
+$('ht').onclick=()=>{const t=$('t');t.value='';t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));t.focus()};
 const kunci=()=>$('s').disabled=!!$('s').value;
 if(!new URLSearchParams(location.search).has('ganti'))kunci();
 $('s').onchange=()=>{const v=$('s').value;if(v&&!confirm('HP ini akan dipakai oleh sales '+v+'. Pilihan akan dikunci. Lanjutkan?')){$('s').value=get('s');return}put('s',v);kunci();$('t').value='';$('all').checked=false;toko();sambut()};
