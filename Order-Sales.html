@@ -1,23 +1,37 @@
-<!DOCTYPE html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order Sales</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b6b46"><link rel="apple-touch-icon" href="icon-192.png">
+<!DOCTYPE html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Order Sales</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b6b46"><link rel="apple-touch-icon" href="icon-192.png">
 <style>body{font:16px system-ui,sans-serif;margin:0;padding:12px 12px 230px;background:#f3f7f5;color:#14241d}
 h1{font-size:20px;color:#0b6b46}input,select,button{font:inherit;padding:10px;border:1px solid #9bb5a9;border-radius:6px;box-sizing:border-box;width:100%;margin:4px 0;background:#fff;color:#14241d}
 button{background:#0b6b46;color:#fff;border:0;font-weight:600}.it{background:#fff;border-left:4px solid #0b6b46;padding:8px 10px;margin:8px 0}
 .r{display:flex;gap:8px;align-items:end}.r label{flex:1;font-size:13px}.x{width:auto;background:#a32d2d}
 footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #0b6b46;padding:10px 12px}h1{background:linear-gradient(120deg,#063d2a,#12a06a);color:#fff;padding:7px 14px;border-radius:10px;margin:0 0 6px}
 input,select{border-radius:10px}button{border-radius:10px;background:linear-gradient(120deg,#0b6b46,#12a06a)}.it{border-radius:10px;box-shadow:0 2px 8px #0002}
-#lp{position:fixed;inset:0;z-index:9;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:28px;color:#fff;text-align:center;background:radial-gradient(circle at 80% 10%,#1fd18a 0,transparent 45%),radial-gradient(circle at 10% 90%,#0e7c86 0,transparent 50%),#052418}
-#lp[hidden]{display:none}#lp h2{font-size:38px;margin:0;letter-spacing:2px}#lp p{margin:0}
-.kd{display:flex;gap:12px;max-width:420px;width:100%;margin:auto}.kd div{flex:1;background:#ffffff1c;border:1px solid #ffffff40;border-radius:16px;padding:16px 6px}.kd b{display:block;font-size:21px}
-#go{max-width:420px;margin:auto;background:#fff;color:#063d2a;font-size:19px;padding:15px;border-radius:40px;box-shadow:0 8px 30px #1fd18a80}
 @media (max-width:600px){body{font-size:14px;padding:8px 8px 210px}h1{font-size:16px;padding:6px 12px}input,select,button{padding:8px}.r label{font-size:12px}
-#lp{gap:12px;padding:20px}#lp h2{font-size:26px;letter-spacing:1px}#hai{font-size:16px!important}.kd div{padding:10px 6px}.kd b{font-size:18px}#go{font-size:16px;padding:11px}
 footer{padding:8px 10px}#pt{font-size:15px!important}}
 @supports (-webkit-touch-callout:none){input,select{font-size:16px}}
 h1{font-size:14px!important;padding:3px 12px!important;border-radius:8px}#k{padding:5px;margin:2px 0;font-size:14px}
+#lp{position:fixed;inset:0;z-index:9;overflow:auto;background:#010806;color:#fff;font-family:'Space Grotesk',system-ui,sans-serif}#lp[hidden]{display:none}
+#lp *{box-sizing:border-box;margin:0;font-family:inherit}
+.sh{max-width:430px;min-height:100%;margin:auto;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));background:linear-gradient(#00ffaa0b 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,#00ffaa0b 1px,transparent 1px) 0 0/30px 30px,radial-gradient(circle at 85% 12%,#0a5c45 0,#031b15 42%,#010806 100%)}
+#tgl{display:inline-block;font-size:12px;padding:7px 12px;border-radius:99px;background:#ffffff0f;border:1px solid #ffffff1f;color:#b9f3df;margin-bottom:22px}
+#hai{font-size:14px;color:#93e4ca}#lp h2{font-size:24px;letter-spacing:.4px;color:#e9fff8}
+.hud{position:relative;margin-top:20px!important;padding:16px 18px;border-radius:20px;background:linear-gradient(145deg,#ffffff17,#ffffff05);border:1px solid #7dffd438}
+.hud:before,.hud:after{content:"";position:absolute;width:14px;height:14px;border:1.5px solid #00ffaa;top:-1px;left:-1px;border-width:1.5px 0 0 1.5px;border-top-left-radius:8px}
+.hud:after{top:auto;left:auto;right:-1px;bottom:-1px;border-width:0 1.5px 1.5px 0;border-radius:0 0 8px}
+.ct{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.8px;color:#8adbc0}
+#net{color:#00ffaa;font-weight:700}#net:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;margin-right:6px;vertical-align:1px;animation:kedip 1.2s infinite}
+#net.off{color:#ff5c5c}@keyframes kedip{50%{opacity:.15}}
+.num{margin-top:8px!important;font-size:11px;color:#7dffd4}#jo{font-size:22px;font-weight:400;color:#e9fff8;margin-right:5px}
+.qt{margin-top:14px!important;padding:12px 14px;border-radius:14px;background:#ffffff09;border:1px solid #ffffff14;border-left:3px solid #00ffaa;font-size:12.5px;color:#c9f7e8}
+#lp #go{margin:0;padding:12px;border-radius:14px;background:linear-gradient(90deg,#00f5a0,#00d9f5);color:#021a14;font-size:14.5px;font-weight:700;box-shadow:0 6px 20px #00f5a047}
+.pl{margin-top:10px!important;text-align:center;font-size:11.5px;color:#7fcbb4}.pl:has(#pasang[hidden]){display:none}
+#lp #pasang{width:auto;margin:0;padding:0;background:none;border:0;font-size:inherit;font-weight:400;color:#6fffd3;text-decoration:underline}
 </style>
-<div id="lp"><p id="tgl"></p><h2>ORDER SALES</h2><p id="hai" style="font-size:20px"></p>
-<div class="kd"><div>Customer Order Hari Ini<b id="jo">0</b></div></div>
-<p>Setiap kunjungan adalah peluang. Semangat!</p><button id="go">Mulai Order</button><button id="pasang" hidden style="width:auto;margin:auto">Pasang di layar utama</button></div>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<div id="lp"><div class="sh"><div>
+<p id="tgl"></p><p id="hai"></p><h2>ORDER SALES</h2>
+<div class="hud"><div class="ct"><span>CUSTOMER ORDER HARI INI</span><span id="net" role="status">LIVE</span></div><p class="num"><b id="jo">0</b>order</p></div>
+<p class="qt">✨ Setiap kunjungan adalah peluang. Semangat!</p></div>
+<div><button id="go">⚡ Mulai Order</button><p class="pl">atau <button id="pasang" hidden>pasang di layar utama</button> untuk akses cepat</p></div></div></div>
 <h1>Order Sales</h1>
 <select id="s"><option value="">Pilih sales</option><option>RAJU</option><option>JOSSY</option><option>HAFID</option><option>GC</option></select>
 <div style="display:flex;gap:8px;align-items:center"><input id="t" list="tl" placeholder="Klik untuk pilih Toko atau Tulis baru (nama,alamat)"><button type="button" id="ht" class="x" aria-label="Hapus nama toko" style="padding:8px 14px">✕</button></div><datalist id="tl"></datalist>
@@ -92,8 +106,10 @@ if(!x.ok)x.tunda=true;
 clearTimeout(t);simpan();riwayat();if(!x.ok)break}})().finally(()=>sibuk=null))}
 function sambut(){const n=new Date(),j=n.getHours(),sl=$('s').value,h=H.filter(x=>(!sl||sl=='GC'||x.data.sales==sl)&&new Date(x.data.dibuat).toDateString()==n.toDateString());
 $('tgl').textContent=n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-$('hai').textContent='Selamat '+(j<11?'pagi':j<15?'siang':j<18?'sore':'malam')+(sl?', '+sl:'')+'!';
+$('hai').textContent='Selamat '+(j<11?'pagi':j<15?'siang':j<18?'sore':'malam')+(sl?', '+sl:'')+'! 👋';
 $('jo').textContent=new Set(h.map(x=>x.data.toko.trim().toLowerCase())).size}
+const net=on=>{const e=$('net');e.textContent=on?'LIVE':'OFFLINE';e.classList.toggle('off',!on)};
+net(navigator.onLine);addEventListener('online',()=>net(true));addEventListener('offline',()=>net(false));
 sambut();$('go').onclick=()=>$('lp').hidden=true;
 riwayat();antre();document.addEventListener('visibilitychange',sambut);addEventListener('online',antre);setInterval(antre,60000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -102,7 +118,7 @@ function pakai(M){['wa','wa2'].forEach((k,i)=>{const n=(M.wa&&M.wa[i])||'';$(k).
 if(M.produk&&M.produk.length){P.splice(0,P.length,...M.produk);Object.keys(DC).forEach(k=>delete DC[k]);M.produk.forEach(x=>{if(x[4])DC[x[0]]=x[4]});barang()}
 if(M.customer&&M.customer.length){C.splice(0,C.length,...M.customer);toko();sambut()}}
 try{pakai(JSON.parse(get('master'))||{})}catch(e){}
-const ambil=()=>fetch('https://gzodtnipurkaijshkeis.supabase.co/rest/v1/master?select=jenis,data',{headers:{apikey:'sb_publishable_Zk5D5U1vc95eB0ZhGq-bSw_p76MJo7W'}}).then(r=>r.ok?r.json():[]).then(a=>{if(!a.length)return;const M=Object.fromEntries(a.map(x=>[x.jenis,x.data]));put('master',JSON.stringify(M));pakai(M)}).catch(()=>{});
+const ambil=()=>fetch('https://gzodtnipurkaijshkeis.supabase.co/rest/v1/master?select=jenis,data',{headers:{apikey:'sb_publishable_Zk5D5U1vc95eB0ZhGq-bSw_p76MJo7W'}}).then(r=>{net(true);return r.ok?r.json():[]}).then(a=>{if(!a.length)return;const M=Object.fromEntries(a.map(x=>[x.jenis,x.data]));put('master',JSON.stringify(M));pakai(M)}).catch(e=>{if(e instanceof TypeError)net(false)});
 ambil();addEventListener('online',ambil);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ambil()});
 let ajak;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ajak=e;$('pasang').hidden=false});
 $('pasang').onclick=()=>{ajak.prompt();$('pasang').hidden=true};
