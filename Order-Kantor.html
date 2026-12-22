@@ -1,10 +1,14 @@
 <!DOCTYPE html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order Masuk</title>
 <style>body{font:15px system-ui,sans-serif;margin:0 auto;max-width:800px;padding:12px;background:#f3f7f5;color:#14241d}h1{color:#0b6b46;font-size:20px}
 input,button{font:inherit;padding:9px;margin:4px 4px 4px 0;border-radius:6px;border:1px solid #9bb5a9}button{background:#0b6b46;color:#fff;border:0}
-.o{background:#fff;border-left:5px solid #c77700;padding:16px;margin:16px 0;white-space:pre-wrap;line-height:2;word-spacing:4px;letter-spacing:.3px}.o.ok{border-color:#0b6b46;opacity:.7}</style>
-<h1>Order Masuk</h1>
+.o{background:#fff;border-left:5px solid #c77700;padding:16px;margin:16px 0;white-space:pre-wrap;line-height:2;word-spacing:4px;letter-spacing:.3px}.o.ok{border-color:#0b6b46;opacity:.7}td,th{border:1px solid #9bb5a9;padding:5px 8px;text-align:left;background:#fff}table{border-collapse:collapse;width:100%}nav .on{background:#c77700}</style>
+<h1>Order Kantor</h1>
+<nav><button data-t="order">Order Masuk</button><button data-t="produk">Produk &amp; Harga</button><button data-t="customer">Customer</button></nav>
+<section id="t-order">
 <label>Tanggal <input id="tg" type="date"></label> <label>Sales <select id="fs" style="font:inherit;padding:9px"><option value="">Semua</option><option>RAJU</option><option>JOSSY</option><option>HAFID</option><option>GC</option></select></label> <button id="dl">Unduh Excel (CSV)</button>
-<p id="st"></p><div id="rk" style="background:#fff;padding:12px;white-space:pre-wrap;line-height:1.8"></div><div id="l"></div>
+<p id="st"></p><div id="rk" style="background:#fff;padding:12px;white-space:pre-wrap;line-height:1.8"></div><div id="l"></div></section>
+<section id="t-master" hidden><p><label>Upload Excel <input id="up" type="file" accept=".xlsx,.xls,.csv"></label></p><input id="cari" placeholder="Cari..."><p id="ms"></p><div style="overflow:auto"><table id="tb"></table></div></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 const U='https://gzodtnipurkaijshkeis.supabase.co',K='sb_publishable_Zk5D5U1vc95eB0ZhGq-bSw_p76MJo7W',$=i=>document.getElementById(i),rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
 async function api(q,opt={}){const r=await fetch(U+'/rest/v1/orders'+q,{...opt,headers:{apikey:K,'Content-Type':'application/json'}});if(!r.ok)throw r.status;return r}
@@ -26,4 +30,24 @@ const r=[['Waktu','Sales','Toko','Bayar','Barang','Jumlah','Satuan','Harga','Dis
 pilih().forEach(o=>brg(o).forEach(b=>r.push([new Date(o.dibuat).toLocaleString('id-ID'),o.sales,o.toko,o.bayar,b.nama,+b.jumlah,b.satuan,+b.harga,+b.diskon,b.jumlah*(b.harga-b.diskon),o.status,o.catatan])));
 const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\ufeff'+r.map(x=>x.map(q).join(';')).join('\r\n')],{type:'text/csv'}));l.download='order-'+$('tg').value+'.csv';l.click()};
 $('tg').value=hari(new Date());$('tg').onchange=load;$('fs').onchange=tampil;load();setInterval(load,30000);
+
+const KOL={produk:['Nama','Satuan','Harga Utama','Harga Lain 1','Harga Lain 2','Harga Lain 3','Harga Lain 4','Diskon'],customer:['Kode','Nama','Alamat','Sales']};
+let tab='order',M={produk:[],customer:[]};
+const t=v=>String(v??'').trim(),angka=v=>typeof v=='number'?Math.round(v):+t(v).replace(/,\d*$/,'').replace(/\D/g,'');
+const baris=j=>M[j].map(x=>j=='customer'?[x[0],x[1],x[2],x[3].join(', ')]:[x[0],x[1],x[2],...[0,1,2,3].map(i=>x[3].filter(h=>h!=x[2])[i]||''),x[4]||'']);
+function daftar(){if(tab=='order')return;const q=$('cari').value.toLowerCase(),r=baris(tab).filter(x=>x.join(' ').toLowerCase().includes(q));
+$('ms').textContent=M[tab].length?r.length+' dari '+M[tab].length+' data':'Belum ada data. Silakan upload Excel.';
+$('tb').replaceChildren(...[KOL[tab],...r].map((x,i)=>{const tr=document.createElement('tr');tr.append(...x.map(v=>{const c=document.createElement(i?'td':'th');c.textContent=v;return c}));return tr}))}
+async function master(){try{const r=await fetch(U+'/rest/v1/master?select=jenis,data',{headers:{apikey:K}});if(!r.ok)throw r.status;(await r.json()).forEach(x=>M[x.jenis]=x.data);daftar()}catch(e){$('ms').textContent='Gagal memuat data ('+(e.message||e)+'). Sudah jalankan master.sql?'}}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('nav button').forEach(x=>x.className=x==b?'on':'');$('t-order').hidden=tab!='order';$('t-master').hidden=tab=='order';$('cari').value='';daftar();if(tab!='order')master()});
+document.querySelector('nav button').className='on';$('cari').oninput=daftar;
+$('up').onchange=async()=>{const f=$('up').files[0],j=tab;if(!f)return;try{
+const w=XLSX.read(await f.arrayBuffer()),rows=XLSX.utils.sheet_to_json(w.Sheets[w.SheetNames[0]],{defval:''});
+if(!rows.length||!KOL[j].slice(0,3).every(k=>k in rows[0]))throw'Judul kolom harus: '+KOL[j].join(', ');
+const d=rows.filter(x=>t(x.Nama)).map(x=>{if(j=='customer')return[t(x.Kode),t(x.Nama),t(x.Alamat),t(x.Sales).toUpperCase().split(/[,;\/]+/).map(t).filter(Boolean)];
+const h=angka(x['Harga Utama']);if(!h)throw'Harga Utama kosong: '+x.Nama;return[t(x.Nama),t(x.Satuan),h,[h,...[1,2,3,4].map(i=>angka(x['Harga Lain '+i])).filter(Boolean)],angka(x.Diskon)]});
+if(!d.length)throw'Tidak ada data';
+const pin=prompt(d.length+' data akan MENGGANTI seluruh data '+j+'. Masukkan PIN admin:');if(!pin)return;
+const r=await fetch(U+'/rest/v1/rpc/simpan_master',{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_pin:pin,p_jenis:j,p_data:d})});
+if(!r.ok)throw'Ditolak server: cek PIN dan master.sql';M[j]=d;daftar();alert('Tersimpan: '+d.length+' data')}catch(e){alert('Gagal. '+(e.message||e))}finally{$('up').value=''}};
 </script></html>
