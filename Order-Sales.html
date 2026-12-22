@@ -101,12 +101,17 @@ function riwayat(){const n=H.filter(x=>!x.ok).length;$('jr').textContent='Riwaya
 const tg=$('df').value,F=H.filter(x=>!tg||new Date(x.data.dibuat).toDateString()==new Date(tg+'T00:00').toDateString());
 $('ri').textContent=F.length?F.length+' order, total '+rp(F.reduce((a,x)=>a+x.data.total,0)):'Tidak ada order'+(tg?' di tanggal ini':'');
 $('rw').replaceChildren(...F.map(x=>{const d=x.data,e=document.createElement('div');e.className='it';e.style.whiteSpace='pre-wrap';
-e.textContent=[(x.ok?'TERKIRIM':'BELUM TERKIRIM')+' - '+new Date(d.dibuat).toLocaleString('id-ID'),d.toko+' ('+d.bayar+')',...d.barang.map(b=>'- '+b.nama+': '+b.jumlah+' '+b.satuan),'Total '+rp(d.total)].join('\n');return e}))}
+e.textContent=[(x.ok?'TERKIRIM':'BELUM TERKIRIM')+' - '+new Date(d.dibuat).toLocaleString('id-ID'),d.toko+' ('+d.bayar+')',...d.barang.map(b=>'- '+b.nama+': '+b.jumlah+' '+b.satuan),'Total '+rp(d.total)].join('\n');
+const hb=document.createElement('button');hb.type='button';hb.className='x';hb.textContent='Hapus order '+d.toko;hb.style.cssText='display:block;margin:8px 0 0;background:#a32d2d';hb.onclick=()=>hapus(x);e.append('\n',hb);return e}))}
+let kini=null;
+function hapus(x){if(x===kini){alert('Order ini sedang dikirim. Coba lagi sebentar.');return}
+if(!confirm('Hapus order '+x.data.toko+' dari riwayat HP ini?\n\n'+(x.ok?'Order ini SUDAH masuk ke kantor. Yang terhapus hanya catatan di HP, data di kantor tetap ada.':'Order ini belum tercatat terkirim. Kalau dihapus, tidak akan dikirim lagi.')))return;
+if(x===kini)return;H=H.filter(y=>y!==x);simpan();riwayat();sambut()}
 $('df').onchange=riwayat;$('semua').onclick=()=>{$('df').value='';riwayat()};
-function antre(){return sibuk||(sibuk=(async()=>{for(const x of H.filter(x=>!x.ok).reverse()){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+function antre(){return sibuk||(sibuk=(async()=>{for(const x of H.filter(x=>!x.ok).reverse()){if(!H.includes(x))continue;kini=x;const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
 try{const r=await fetch('https://gzodtnipurkaijshkeis.supabase.co/rest/v1/orders',{method:'POST',signal:c.signal,headers:{apikey:'sb_publishable_Zk5D5U1vc95eB0ZhGq-bSw_p76MJo7W','Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(x.data)});x.ok=r.ok||r.status==409;if(x.ok&&x.tunda)pop('✔ TERKIRIM\nOrder tertunda untuk '+x.data.toko+' sudah masuk ke kantor.')}catch(e){}
 if(!x.ok)x.tunda=true;
-clearTimeout(t);simpan();riwayat();if(!x.ok)break}})().finally(()=>sibuk=null))}
+clearTimeout(t);kini=null;simpan();riwayat();if(!x.ok)break}})().finally(()=>sibuk=null))}
 function sambut(){const n=new Date(),j=n.getHours(),sl=$('s').value,h=H.filter(x=>(!sl||sl=='GC'||x.data.sales==sl)&&new Date(x.data.dibuat).toDateString()==n.toDateString());
 $('tgl').textContent=n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 $('hai').textContent='Selamat '+(j<11?'pagi':j<15?'siang':j<18?'sore':'malam')+(sl?', '+sl:'')+'! 👋';
