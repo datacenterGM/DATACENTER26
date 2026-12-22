@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order Masuk</title>
+<style>body{font:15px system-ui,sans-serif;margin:0 auto;max-width:800px;padding:12px;background:#f3f7f5;color:#14241d}h1{color:#0b6b46;font-size:20px}
+input,button{font:inherit;padding:9px;margin:4px 4px 4px 0;border-radius:6px;border:1px solid #9bb5a9}button{background:#0b6b46;color:#fff;border:0}
+.o{background:#fff;border-left:5px solid #c77700;padding:10px;margin:10px 0;white-space:pre-wrap}.o.ok{border-color:#0b6b46;opacity:.7}</style>
+<h1>Order Masuk</h1>
+<p id="st"></p><div id="l"></div>
+<script>
+const U='https://gzodtnipurkaijshkeis.supabase.co',K='sb_publishable_Zk5D5U1vc95eB0ZhGq-bSw_p76MJo7W',$=i=>document.getElementById(i),rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
+async function api(q,opt={}){const r=await fetch(U+'/rest/v1/orders'+q,{...opt,headers:{apikey:K,'Content-Type':'application/json'}});if(!r.ok)throw r.status;return r}
+async function load(){try{const a=await(await api('?select=*&order=dibuat.desc&limit=100')).json();
+$('st').textContent=a.filter(o=>o.status=='baru').length+' order baru (100 terakhir). Diperbarui '+new Date().toLocaleTimeString('id-ID');
+$('l').replaceChildren(...a.map(o=>{const d=document.createElement('div');d.className='o'+(o.status=='baru'?'':' ok');
+d.textContent=[new Date(o.dibuat).toLocaleString('id-ID')+' | '+o.sales,o.toko+' ('+o.bayar+')',...(Array.isArray(o.barang)?o.barang:[]).map(b=>'- '+b.nama+': '+b.jumlah+' '+b.satuan+' x '+rp(b.harga)+(b.diskon?' diskon '+rp(b.diskon):'')),'Total '+rp(o.total),o.catatan?'Catatan: '+o.catatan:''].filter(Boolean).join('\n')+'\n';
+if(o.status=='baru'){const b=document.createElement('button');b.textContent='Tandai diproses';b.onclick=async()=>{try{await api('?id=eq.'+o.id,{method:'PATCH',body:'{"status":"diproses"}'});load()}catch(e){$('st').textContent='Gagal menyimpan.'}};d.append(b)}return d}))}
+catch(e){$('st').textContent='Gagal memuat order. Cek koneksi ('+(e.message||e)+').'}}
+load();setInterval(load,30000);
+</script></html>
