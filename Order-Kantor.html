@@ -44,15 +44,14 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.
 document.querySelector('nav button').className='on';$('cari').oninput=daftar;
 $('ws').onclick=async()=>{const d=[$('w1'),$('w2')].map(i=>i.value.replace(/\D/g,'').replace(/^0/,'62'));
 if(!/^62\d{8,13}$/.test(d[0])||(d[1]&&!/^62\d{8,13}$/.test(d[1]))){$('wi').textContent='Nomor tidak valid. Contoh: 628123456789';return}
-const pin=prompt('Masukkan PIN admin:');if(!pin)return;
-try{const r=await fetch(U+'/rest/v1/rpc/simpan_master',{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_pin:pin,p_jenis:'wa',p_data:d})});if(!r.ok)throw 0;M.wa=d;daftar();$('wi').textContent='Nomor tersimpan.'}catch(e){$('wi').textContent='Gagal menyimpan. Cek PIN, koneksi, dan master-wa.sql.'}};
+try{const r=await fetch(U+'/rest/v1/rpc/simpan_master',{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_pin:'',p_jenis:'wa',p_data:d})});if(!r.ok)throw 0;M.wa=d;daftar();$('wi').textContent='Nomor tersimpan.'}catch(e){$('wi').textContent='Gagal menyimpan. Cek koneksi dan jalankan hapus-pin.sql.'}};
 $('up').onchange=async()=>{const f=$('up').files[0],j=tab;if(!f)return;try{
 const w=XLSX.read(await f.arrayBuffer()),rows=XLSX.utils.sheet_to_json(w.Sheets[w.SheetNames[0]],{defval:''});
 if(!rows.length||!KOL[j].slice(0,3).every(k=>k in rows[0]))throw'Judul kolom harus: '+KOL[j].join(', ');
 const d=rows.filter(x=>t(x.Nama)).map(x=>{if(j=='customer')return[t(x.Kode),t(x.Nama),t(x.Alamat),t(x.Sales).toUpperCase().split(/[,;\/]+/).map(t).filter(Boolean)];
 const h=angka(x['Harga Utama']);if(!h)throw'Harga Utama kosong: '+x.Nama;return[t(x.Nama),t(x.Satuan),h,[h,...[1,2,3,4].map(i=>angka(x['Harga Lain '+i])).filter(Boolean)],angka(x.Diskon)]});
 if(!d.length)throw'Tidak ada data';
-const pin=prompt(d.length+' data akan MENGGANTI seluruh data '+j+'. Masukkan PIN admin:');if(!pin)return;
-const r=await fetch(U+'/rest/v1/rpc/simpan_master',{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_pin:pin,p_jenis:j,p_data:d})});
-if(!r.ok)throw'Ditolak server: cek PIN dan master.sql';M[j]=d;daftar();alert('Tersimpan: '+d.length+' data')}catch(e){alert('Gagal. '+(e.message||e))}finally{$('up').value=''}};
+if(!confirm(d.length+' data akan MENGGANTI seluruh data '+j+'. Lanjutkan?'))return;
+const r=await fetch(U+'/rest/v1/rpc/simpan_master',{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_pin:'',p_jenis:j,p_data:d})});
+if(!r.ok)throw'Ditolak server: jalankan hapus-pin.sql';M[j]=d;daftar();alert('Tersimpan: '+d.length+' data')}catch(e){alert('Gagal. '+(e.message||e))}finally{$('up').value=''}};
 </script></html>
