@@ -28,6 +28,7 @@ h1{font-size:14px!important;padding:3px 12px!important;border-radius:8px}#k{padd
 #lp .sh{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 #lp #pasang{width:auto;margin:0;padding:0;background:none;border:0;font-size:inherit;font-weight:400;color:#6fffd3;text-decoration:underline}
 .hd{display:flex;gap:8px;align-items:stretch;margin-bottom:6px}.hd h1{flex:1;margin:0;display:flex;align-items:center}.hd select{width:50%;margin:0}#l{min-height:18vh}
+#home{margin:0;padding:8px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;align-self:stretch}.hd h1:active{filter:brightness(1.3)}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
 <div id="lp"><div class="sh"><div>
@@ -35,7 +36,7 @@ h1{font-size:14px!important;padding:3px 12px!important;border-radius:8px}#k{padd
 <div class="hud"><div class="ct"><span>CUSTOMER ORDER HARI INI</span><span id="net" role="status">LIVE</span></div><p class="num"><b id="jo">0</b>order</p></div>
 <p class="qt">✨ Setiap kunjungan adalah peluang. Semangat!</p></div>
 <div><button id="go">⚡ Mulai Order</button><p class="pl">atau <button id="pasang" hidden>pasang di layar utama</button> untuk akses cepat</p><p class="brand">Gajah Mas sales order application</p></div></div></div>
-<div class="hd"><h1>Order Sales</h1><select id="s"><option value="">Pilih sales</option><option>RAJU</option><option>JOSSY</option><option>HAFID</option><option>GC</option></select></div>
+<div class="hd"><h1><button type="button" id="home" aria-label="Kembali ke halaman awal">‹ Order Sales</button></h1><select id="s"><option value="">Pilih sales</option><option>RAJU</option><option>JOSSY</option><option>HAFID</option><option>GC</option></select></div>
 <div style="display:flex;gap:8px;align-items:center"><input id="t" list="tl" placeholder="Klik Pilih Toko/tulis Baru"><button type="button" id="ht" class="x" aria-label="Hapus nama toko" style="padding:8px 14px">✕</button></div><datalist id="tl"></datalist>
 <label><input id="all" type="checkbox" style="width:auto"> Tampilkan semua Toko/Customer</label>
 <select id="p"><option value="" disabled selected hidden>Pilih Pembayaran</option><option>Tempo</option><option>Cash</option></select>
@@ -113,6 +114,7 @@ $('jo').textContent=new Set(h.map(x=>x.data.toko.trim().toLowerCase())).size}
 const net=on=>{const e=$('net');e.textContent=on?'LIVE':'OFFLINE';e.classList.toggle('off',!on)};
 net(navigator.onLine);addEventListener('online',()=>net(true));addEventListener('offline',()=>net(false));
 sambut();$('go').onclick=()=>$('lp').hidden=true;
+$('home').onclick=()=>{sambut();$('lp').hidden=false;$('lp').scrollTop=0};
 riwayat();antre();document.addEventListener('visibilitychange',sambut);addEventListener('online',antre);setInterval(antre,60000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
