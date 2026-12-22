@@ -8,9 +8,14 @@ input,select{border-radius:10px}button{border-radius:10px;background:linear-grad
 #lp{position:fixed;inset:0;z-index:9;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:28px;color:#fff;text-align:center;background:radial-gradient(circle at 80% 10%,#1fd18a 0,transparent 45%),radial-gradient(circle at 10% 90%,#0e7c86 0,transparent 50%),#052418}
 #lp[hidden]{display:none}#lp h2{font-size:38px;margin:0;letter-spacing:2px}#lp p{margin:0}
 .kd{display:flex;gap:12px;max-width:420px;width:100%;margin:auto}.kd div{flex:1;background:#ffffff1c;border:1px solid #ffffff40;border-radius:16px;padding:16px 6px}.kd b{display:block;font-size:21px}
-#go{max-width:420px;margin:auto;background:#fff;color:#063d2a;font-size:19px;padding:15px;border-radius:40px;box-shadow:0 8px 30px #1fd18a80}</style>
+#go{max-width:420px;margin:auto;background:#fff;color:#063d2a;font-size:19px;padding:15px;border-radius:40px;box-shadow:0 8px 30px #1fd18a80}
+@media (max-width:600px){body{font-size:14px;padding:8px 8px 170px}h1{font-size:17px;padding:12px}input,select,button{padding:8px}.r label{font-size:12px}
+#lp{gap:12px;padding:20px}#lp h2{font-size:26px;letter-spacing:1px}#hai{font-size:16px!important}.kd div{padding:10px 6px}.kd b{font-size:18px}#go{font-size:16px;padding:11px}
+footer{padding:8px 10px}#pt{font-size:15px!important}}
+@supports (-webkit-touch-callout:none){input,select{font-size:16px}}
+</style>
 <div id="lp"><p id="tgl"></p><h2>ORDER SALES</h2><p id="hai" style="font-size:20px"></p>
-<div class="kd"><div>Jumlah Customer<b id="jo">0</b></div></div>
+<div class="kd"><div>Customer Order Hari Ini<b id="jo">0</b></div></div>
 <p>Setiap kunjungan adalah peluang. Semangat!</p><button id="go">Mulai Order</button></div>
 <h1>Order Sales</h1>
 <select id="s"><option value="">Pilih sales</option><option>RAJU</option><option>JOSSY</option><option>HAFID</option><option>GC</option></select>
@@ -62,7 +67,7 @@ if(!$('s').value||!$('t').value.trim()||!it.length){$('k').textContent='Lengkapi
 const m=['ORDER '+new Date().toLocaleString('id-ID'),'Sales: '+$('s').value,'Toko: '+$('t').value+(C.some(c=>label(c)==$('t').value)?'':' (TOKO BARU)'),'Bayar: '+$('p').value,'',
 ...it.map((o,i)=>(i+1)+'. '+o.n+(o.baru?' (BARANG BARU)':'')+(o.h?'':' - harga belum diisi')+'\n   '+o.q+' '+o.u+' x '+rp(o.h)+(dis(o)?' (diskon '+rp(dis(o))+')':'')+' = '+rp(o.q*(o.h-dis(o)))),'',...(potong()?['Harga '+rp(total()+potong()),'Diskon -'+rp(potong()),'TOTAL (sudah potong diskon) '+rp(total())]:['TOTAL (tanpa diskon) '+rp(total())]),$('c').value?'Catatan: '+$('c').value:''].join('\n');
 const data={uid:Date.now()+'-'+Math.random().toString(36).slice(2),dibuat:new Date().toISOString(),sales:$('s').value,toko:$('t').value.trim(),bayar:$('p').value,total:total(),catatan:$('c').value,barang:it.map(o=>({nama:o.n,satuan:o.u,jumlah:o.q,harga:o.h,diskon:dis(o)}))};
-H.unshift({data,ok:false});simpan();O=[];$('t').value=$('c').value='';draw();riwayat();
+H.unshift({data,ok:false});simpan();sambut();O=[];$('t').value=$('c').value='';draw();riwayat();
 $('st').textContent='Order tersimpan di HP, sedang dikirim...';await antre();
 const sampai=H.find(x=>x.data.uid==data.uid).ok;$('st').textContent=sampai?'Order sudah masuk ke aplikasi kantor.':'Belum terkirim. Akan dicoba lagi otomatis.';
 if(!($('pakai').checked&&wa))pop(sampai?'✔ TERKIRIM\nOrder sudah masuk ke kantor.':'⚠ BELUM TERKIRIM\nOrder tersimpan di HP. Jangan input ulang.\nBiarkan aplikasi terbuka, order dikirim otomatis saat ada sinyal.');
@@ -77,11 +82,11 @@ function antre(){return sibuk||(sibuk=(async()=>{for(const x of H.filter(x=>!x.o
 try{const r=await fetch('https://gzodtnipurkaijshkeis.supabase.co/rest/v1/orders',{method:'POST',signal:c.signal,headers:{apikey:'sb_publishable_Zk5D5U1vc95eB0ZhGq-bSw_p76MJo7W','Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(x.data)});x.ok=r.ok||r.status==409;if(x.ok&&x.tunda)pop('✔ TERKIRIM\nOrder tertunda untuk '+x.data.toko+' sudah masuk ke kantor.')}catch(e){}
 if(!x.ok)x.tunda=true;
 clearTimeout(t);simpan();riwayat();if(!x.ok)break}})().finally(()=>sibuk=null))}
-function sambut(){const n=new Date(),j=n.getHours(),sl=$('s').value,h=H.filter(x=>(!sl||x.data.sales==sl)&&new Date(x.data.dibuat).toDateString()==n.toDateString());
+function sambut(){const n=new Date(),j=n.getHours(),sl=$('s').value,h=H.filter(x=>(!sl||sl=='GC'||x.data.sales==sl)&&new Date(x.data.dibuat).toDateString()==n.toDateString());
 $('tgl').textContent=n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 $('hai').textContent='Selamat '+(j<11?'pagi':j<15?'siang':j<18?'sore':'malam')+(sl?', '+sl:'')+'!';
-$('jo').textContent=C.filter(c=>!sl||sl=='GC'||c[3].includes(sl)).length}
+$('jo').textContent=new Set(h.map(x=>x.data.toko.trim().toLowerCase())).size}
 sambut();$('go').onclick=()=>$('lp').hidden=true;
-riwayat();antre();addEventListener('online',antre);setInterval(antre,60000);
+riwayat();antre();document.addEventListener('visibilitychange',sambut);addEventListener('online',antre);setInterval(antre,60000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></html>
