@@ -28,8 +28,8 @@ h1{font-size:14px!important;padding:3px 12px!important;border-radius:8px}#k{padd
 <div id="l"></div>
 <input id="c" placeholder="Catatan (opsional)">
 <label><input id="pakai" type="checkbox" style="width:auto"> Kirim juga salinan lewat WhatsApp</label>
-<input id="wa" inputmode="tel" placeholder="No. WhatsApp 1, contoh 62812...">
-<input id="wa2" inputmode="tel" placeholder="No. WhatsApp 2 (opsional)">
+<input id="wa" inputmode="tel" readonly placeholder="No. WA 1: belum ada dari kantor">
+<input id="wa2" inputmode="tel" readonly placeholder="No. WA 2: belum ada dari kantor">
 <select id="tuj"><option value="wa">Kirim ke nomor 1</option><option value="wa2">Kirim ke nomor 2</option></select>
 
 <dialog id="pop" style="border:0;border-radius:10px;max-width:300px;text-align:center"><p id="pt" style="white-space:pre-line;font-size:18px"></p><button onclick="this.closest('dialog').close()">OK</button></dialog>
@@ -97,7 +97,7 @@ sambut();$('go').onclick=()=>$('lp').hidden=true;
 riwayat();antre();document.addEventListener('visibilitychange',sambut);addEventListener('online',antre);setInterval(antre,60000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
-function pakai(M){if(M.wa&&M.wa[0]){['wa','wa2'].forEach((k,i)=>{$(k).value=M.wa[i]||'';$(k).readOnly=true;put(k,$(k).value)})}
+function pakai(M){['wa','wa2'].forEach((k,i)=>{const n=(M.wa&&M.wa[i])||'';$(k).value=n;$(k).readOnly=true;put(k,n)});
 if(M.produk&&M.produk.length){P.splice(0,P.length,...M.produk);Object.keys(DC).forEach(k=>delete DC[k]);M.produk.forEach(x=>{if(x[4])DC[x[0]]=x[4]});barang()}
 if(M.customer&&M.customer.length){C.splice(0,C.length,...M.customer);toko();sambut()}}
 try{pakai(JSON.parse(get('master'))||{})}catch(e){}
