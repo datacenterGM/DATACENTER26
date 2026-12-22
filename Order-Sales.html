@@ -61,7 +61,7 @@ const label=c=>c[1]+' | '+c[2]+' | '+c[0],pl=x=>x[0]+(x[1]?' ('+x[1]+')':'');
 function opts(id,a){$(id).replaceChildren(...a.map(v=>new Option(v,v)))}
 function toko(){opts('tl',C.filter(c=>$('all').checked||!$('s').value||$('s').value=='GC'||c[3].includes($('s').value)).map(label))}
 const kat=n=>/FITRI|MARGARINE/.test(n)?'Minyak':'Rupa Rupa';
-function barang(){opts('bl',P.filter(x=>!$('kat').value||kat(x[0])==$('kat').value).map(pl))}
+function barang(){$('bl').replaceChildren(...P.filter(x=>!$('kat').value||kat(x[0])==$('kat').value).map(x=>new Option(x[2]?rp(x[2])+(x[1]?' / '+x[1]:''):'harga belum diisi',pl(x))))}
 barang();$('kat').onchange=()=>{$('b').value='';barang()};
 const dis=o=>o.on?o.d:0;
 const total=()=>O.reduce((a,o)=>a+o.q*(o.h-dis(o)),0),potong=()=>O.reduce((a,o)=>a+o.q*dis(o),0);
