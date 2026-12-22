@@ -60,7 +60,9 @@ $('b').onchange=()=>{const x=P.find(x=>pl(x)==$('b').value);if(!x)return;O.push(
 $('s').value=get('s');$('wa').value=get('wa');$('wa2').value=get('wa2');$('tuj').value=get('tuj')||'wa';
 $('wa2').onchange=()=>put('wa2',$('wa2').value);$('tuj').onchange=()=>put('tuj',$('tuj').value);toko();
 $('all').onchange=toko;
-$('s').onchange=()=>{put('s',$('s').value);$('t').value='';$('all').checked=false;toko()};
+const kunci=()=>$('s').disabled=!!$('s').value;
+if(!new URLSearchParams(location.search).has('ganti'))kunci();
+$('s').onchange=()=>{const v=$('s').value;if(v&&!confirm('HP ini akan dipakai oleh sales '+v+'. Pilihan akan dikunci. Lanjutkan?')){$('s').value=get('s');return}put('s',v);kunci();$('t').value='';$('all').checked=false;toko();sambut()};
 $('wa').onchange=()=>put('wa',$('wa').value);
 $('k').onclick=async()=>{const wa=$($('tuj').value).value.replace(/\D/g,'').replace(/^0/,'62');
 const it=O.filter(o=>o.q>0);
