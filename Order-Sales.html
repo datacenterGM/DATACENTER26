@@ -29,6 +29,8 @@ h1{font-size:14px!important;padding:3px 12px!important;border-radius:8px}#k{padd
 #lp #pasang{width:auto;margin:0;padding:0;background:none;border:0;font-size:inherit;font-weight:400;color:#6fffd3;text-decoration:underline}
 .hd{display:flex;gap:8px;align-items:stretch;margin-bottom:6px}.hd h1{flex:1;margin:0;display:flex;align-items:center}.hd select{width:50%;margin:0}#l{min-height:18vh}
 #home{margin:0;padding:8px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;align-self:stretch}.hd h1:active{filter:brightness(1.3)}
+.nm{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px}.nm select{width:auto;max-width:100%;margin:0;padding:2px 0;border:0;background-color:transparent}
+@media (min-width:601px){.nm b{min-width:320px}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
 <div id="lp"><div class="sh"><div>
@@ -67,8 +69,8 @@ const dis=o=>o.on?o.d:0;
 const total=()=>O.reduce((a,o)=>a+o.q*(o.h-dis(o)),0),potong=()=>O.reduce((a,o)=>a+o.q*dis(o),0);
 const sum=()=>$('tot').innerText=potong()?'Harga '+rp(total()+potong())+'\nDiskon -'+rp(potong())+'\nTotal sudah dipotong diskon: '+rp(total()):'Total (tanpa diskon): '+rp(total());
 function draw(){$('l').replaceChildren(...O.map((o,i)=>{const e=document.createElement('div');e.className='it';
-e.innerHTML='<b></b><div></div><div class="r"><label>Jumlah<input type="number" min="1" inputmode="numeric"></label><label><span><input type="checkbox" style="width:auto"> Beri diskon/satuan</span><input type="number" min="0" inputmode="numeric"></label><button class="x">Hapus</button></div>';
-e.querySelector('b').textContent=o.n;const w=e.querySelector('div');w.textContent=rp(o.h)+' per '+o.u;
+e.innerHTML='<div class="nm"><b></b><div></div></div><div class="r"><label>Jumlah<input type="number" min="1" inputmode="numeric"></label><label><span><input type="checkbox" style="width:auto"> Beri diskon/satuan</span><input type="number" min="0" inputmode="numeric"></label><button class="x">Hapus</button></div>';
+e.querySelector('b').textContent=o.n;const w=e.querySelector('.nm div');w.textContent=rp(o.h)+' per '+o.u;
 if(o.H.length>1){const sel=document.createElement('select');sel.append(...o.H.map((h,j)=>new Option((j?'Harga lain ':'Harga utama ')+rp(h)+' per '+o.u,h)));sel.value=o.h;sel.onchange=()=>{o.h=+sel.value;sum()};w.replaceChildren(sel)}
 const [q,c,d]=e.querySelectorAll('input');q.value=o.q;d.value=o.on?o.d:'';c.checked=o.on;d.disabled=!o.on;
 c.onchange=()=>{o.on=c.checked;d.disabled=!o.on;d.value=o.on?o.d||'':'';sum()};
