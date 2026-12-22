@@ -590,11 +590,11 @@ addEventListener('hashchange',atur);atur()})();
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 const U='https://gzodtnipurkaijshkeis.supabase.co',K='sb_publishable_Zk5D5U1vc95eB0ZhGq-bSw_p76MJo7W',$=i=>document.getElementById(i),rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
-async function api(q,opt={}){const r=await fetch(U+'/rest/v1/orders'+q,{...opt,headers:{apikey:K,'Content-Type':'application/json'}});if(!r.ok)throw r.status;return r}
+async function api(q,opt={}){const r=await fetch(U+'/rest/v1/orders'+q,{...opt,headers:{apikey:K,'Content-Type':'application/json',...opt.headers}});if(!r.ok)throw r.status;return r}
 let A=[];const hari=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const brg=o=>Array.isArray(o.barang)?o.barang:[];
 async function load(){const tg=$('tg').value;if(!tg)return;const a=new Date(tg+'T00:00:00'),z=new Date(a);z.setDate(z.getDate()+1);
-try{const x=await(await api('?select=*&dibuat=gte.'+a.toISOString()+'&dibuat=lt.'+z.toISOString()+'&order=dibuat.desc&limit=1000')).json();if(tg!=$('tg').value)return;A=x;tampil()}
+try{const x=await(await api('?select=*&dibuat=gte.'+a.toISOString()+'&dibuat=lt.'+z.toISOString()+'&order=dibuat.desc&limit=1000')).json();if(tg!=$('tg').value)return;A=x.filter(o=>o.status!='dihapus');tampil()}
 catch(e){$('st').textContent='Gagal memuat order. Cek koneksi ('+(e.message||e)+').'}}
 const pilih=()=>A.filter(o=>!$('fs').value||o.sales==$('fs').value);
 function tombolSales(){const n={};A.forEach(o=>n[o.sales]=(n[o.sales]||0)+1);
@@ -606,7 +606,12 @@ const g={};a.forEach(o=>{const r=g[o.sales]||(g[o.sales]={n:0,t:0});r.n++;r.t+=N
 $('rk').textContent=Object.entries(g).map(([k,v])=>k+': '+v.n+' order, '+rp(v.t)).concat('TOTAL: '+rp(a.reduce((t,o)=>t+Number(o.total),0))).join('\n');
 $('l').replaceChildren(...a.map(o=>{const d=document.createElement('div'),baru=o.status=='baru';d.className='o'+(baru?'':' ok');if(!baru){d.style.opacity=1;d.style.background='#dcefe4'}
 d.textContent=[baru?'BELUM DIPROSES':'✔ SUDAH DIPROSES',new Date(o.dibuat).toLocaleString('id-ID')+' | '+o.sales,o.toko+' ('+o.bayar+')',...brg(o).map(b=>'- '+b.nama+': '+b.jumlah+' '+b.satuan+' x '+rp(b.harga)+(b.diskon?' diskon '+rp(b.diskon):'')),'Total '+rp(o.total),o.catatan?'Catatan: '+o.catatan:''].filter(Boolean).join('\n')+'\n';
-if(baru){const b=document.createElement('button');b.textContent='Tandai diproses';b.onclick=async()=>{try{await api('?id=eq.'+o.id,{method:'PATCH',body:'{"status":"diproses"}'});load()}catch(e){$('st').textContent='Gagal menyimpan.'}};d.append(b)}return d}))}
+if(baru){const b=document.createElement('button');b.textContent='Tandai diproses';b.onclick=async()=>{try{await api('?id=eq.'+o.id,{method:'PATCH',body:'{"status":"diproses"}'});load()}catch(e){$('st').textContent='Gagal menyimpan.'}};d.append(b)}
+const h=document.createElement('button');h.textContent='Hapus order';h.style.cssText='background:#a32d2d;border-color:#a32d2d';h.onclick=()=>hapusOrder(o,h);d.append(h);return d}))}
+// order tidak dibuang dari database, hanya ditandai 'dihapus' dan disembunyikan
+async function hapusOrder(o,h){if(!confirm('Hapus order '+o.toko+' ('+o.sales+'), total '+rp(o.total)+'?'))return;h.disabled=true;
+try{const r=await api('?id=eq.'+o.id,{method:'PATCH',headers:{Prefer:'return=representation'},body:'{"status":"dihapus"}'});if(!(await r.json()).length)throw'tidak ada data yang berubah';A=A.filter(x=>x.id!=o.id);tampil()}
+catch(e){h.disabled=false;alert('Gagal menghapus ('+(e.message||e)+').')}}
 $('dl').onclick=()=>{const q=v=>{let t=String(v??'');if(typeof v=='string'&&/^[=+\-@]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
 const r=[['Waktu','Sales','Toko','Bayar','Barang','Jumlah','Satuan','Harga','Diskon','Subtotal','Status','Catatan']];
 pilih().forEach(o=>brg(o).forEach(b=>r.push([new Date(o.dibuat).toLocaleString('id-ID'),o.sales,o.toko,o.bayar,b.nama,+b.jumlah,b.satuan,+b.harga,+b.diskon,b.jumlah*(b.harga-b.diskon),o.status,o.catatan])));
