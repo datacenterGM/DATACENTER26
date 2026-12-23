@@ -54,7 +54,7 @@ h1{font-size:14px!important;padding:3px 12px!important;border-radius:8px}#k{padd
 <input id="wa2" inputmode="tel" readonly placeholder="No. WA 2: belum ada dari kantor">
 <select id="tuj"><option value="wa">Kirim ke nomor 1</option><option value="wa2">Kirim ke nomor 2</option></select>
 
-<dialog id="dbl" style="border:0;border-radius:12px;max-width:300px;text-align:center"><p id="dbt" style="white-space:pre-line;font-size:16px"></p><button type="button" id="dby">Ya, tambah 1</button> <button type="button" style="background:#667" onclick="this.closest('dialog').close()">Tidak</button></dialog>
+<dialog id="dbl" style="border:0;border-radius:12px;max-width:300px;text-align:center"><p id="dbt" style="white-space:pre-line;font-size:16px"></p><input id="dbn" type="number" min="1" inputmode="numeric" aria-label="Jumlah tambahan" placeholder="Isi jumlah" style="width:100%;box-sizing:border-box;text-align:center;background:#dbeeff;color:#10241c;margin-bottom:10px"><br><button type="button" id="dby">Tambah</button> <button type="button" style="background:#667" onclick="this.closest('dialog').close()">Batal</button></dialog>
 <dialog id="pop" style="border:0;border-radius:10px;max-width:300px;text-align:center"><p id="pt" style="white-space:pre-line;font-size:18px"></p><button onclick="this.closest('dialog').close()">OK</button></dialog>
 <footer><b id="tot">Total Rp0</b><div id="st" role="status"></div><button id="k">Kirim ke kantor</button>
 <details><summary id="jr">Riwayat order</summary><div style="display:flex;gap:8px"><input id="df" type="date" aria-label="Tanggal order"><button id="semua" style="width:auto;white-space:nowrap">Semua</button></div><div id="ri"></div><div id="rw" style="max-height:40vh;overflow:auto"></div></details></footer>
@@ -80,12 +80,12 @@ function draw(){$('l').replaceChildren(...O.map((o,i)=>{const e=document.createE
 e.innerHTML='<div class="nm"><b></b><div></div></div><div class="r"><label>Jumlah<input type="number" min="1" inputmode="numeric"></label><label><span><input type="checkbox" style="width:auto"> Beri diskon/satuan</span><input type="number" min="0" inputmode="numeric"></label><button class="x">Hapus</button></div>';
 e.querySelector('b').textContent=o.n;const w=e.querySelector('.nm div');w.textContent=rp(o.h)+' per '+o.u;
 if(o.H.length>1){const sel=document.createElement('select');sel.append(...o.H.map((h,j)=>new Option((j?'Harga lain ':'Harga utama ')+rp(h)+' per '+o.u,h)));sel.value=o.h;sel.onchange=()=>{o.h=+sel.value;sum()};w.replaceChildren(sel)}
-const [q,c,d]=e.querySelectorAll('input');q.value=o.q;d.value=o.on?o.d:'';c.checked=o.on;d.disabled=!o.on;
+const [q,c,d]=e.querySelectorAll('input');q.value=o.q;q.style.cssText='background:#dbeeff;border-color:#8cc4ee;color:#10241c;font-weight:700';q.onfocus=()=>q.select();d.value=o.on?o.d:'';c.checked=o.on;d.disabled=!o.on;
 c.onchange=()=>{o.on=c.checked;d.disabled=!o.on;d.value=o.on?o.d||'':'';sum()};
 q.oninput=()=>{o.q=Math.max(0,+q.value);sum()};d.oninput=()=>{o.d=Math.min(o.h,Math.max(0,+d.value));sum()};
 e.querySelector('button').onclick=()=>{O.splice(i,1);draw()};return e}));sum()}
 $('b').onchange=()=>{const x=P.find(x=>pl(x)==$('b').value);if(!x)return;$('b').value='';const u=x[1]||'satuan',ada=O.find(o=>o.n==x[0]&&o.u==u);
-if(ada){$('dbt').textContent=ada.n+'\nsudah di order (Qty '+ada.q+').\nTambah Qty?';$('dby').onclick=()=>{ada.q++;$('dbl').close();draw()};$('b').blur();$('dbl').showModal();return}
+if(ada){$('dbt').textContent=ada.n+'\nsudah di order (Qty '+ada.q+').\nTambah berapa?';const n=$('dbn');n.value='';$('dby').onclick=()=>{const j=Math.floor(+n.value);if(!(j>0))return n.focus();ada.q+=j;$('dbl').close();draw()};n.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('dby').click()}};$('b').blur();$('dbl').showModal();n.focus();return}
 O.push({n:x[0],u,h:x[2],H:x[3],q:1,on:false,d:DC[x[0]]||0});draw()};
 $('s').value=get('s');$('wa').value=get('wa');$('wa2').value=get('wa2');$('tuj').value=get('tuj')||'wa';
 $('wa2').onchange=()=>put('wa2',$('wa2').value);$('tuj').onchange=()=>put('tuj',$('tuj').value);toko();
