@@ -1,0 +1,22 @@
+{
+ "id": "order-kantor",
+ "name": "Order Kantor",
+ "short_name": "Kantor",
+ "start_url": "Order-Kantor.html#masuk",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fafcfb",
+ "theme_color": "#0b4d34",
+ "icons": [
+  {
+   "src": "icon-kantor-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-kantor-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
