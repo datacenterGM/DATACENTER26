@@ -37,6 +37,7 @@ h1{font-size:14px!important;padding:3px 12px!important;border-radius:8px}#k{padd
 @keyframes denyut{50%{box-shadow:0 0 18px 3px rgba(255,201,77,.55)}}
 @media(prefers-reduced-motion:reduce){#qt.baru{animation:none}}</style>
 <style>#l .it .r{align-items:flex-start}#l .it .r>label:first-child{padding-top:6px}#l .it .r>.x{align-self:flex-start;margin-top:23px}</style>
+<style>#l .qg{display:flex;gap:4px}#l .qg input{flex:1;min-width:0;width:100%;margin:0;text-align:center;font-size:18px;-moz-appearance:textfield;appearance:textfield}#l .qg input::-webkit-inner-spin-button,#l .qg input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}#l .qg button{flex:0 0 40px;width:40px;min-height:42px;margin:0;padding:0;font-size:24px;line-height:1;border-radius:8px;border:1px solid #8cc4ee;background:#1769aa;color:#fff;box-shadow:none;touch-action:manipulation}</style>
 <div id="lp"><div class="sh"><div>
 <p id="tgl"></p><p id="hai"></p><h2>ORDER SALES</h2>
 <div class="hud"><div class="ct"><span>CUSTOMER ORDER HARI INI</span><span id="net" role="status">LIVE</span></div><p class="num"><b id="jo">0</b>order</p></div>
@@ -81,7 +82,9 @@ function draw(){$('l').replaceChildren(...O.map((o,i)=>{const e=document.createE
 e.innerHTML='<div class="nm"><b></b><div></div></div><div class="r"><label>Jumlah<input type="number" min="1" inputmode="numeric"></label><label><span><input type="checkbox" style="width:auto"> Beri diskon/satuan</span><input type="number" min="0" inputmode="numeric"></label><button class="x">Hapus</button></div>';
 e.querySelector('b').textContent=o.n;const w=e.querySelector('.nm div');w.textContent=rp(o.h)+' per '+o.u;
 if(o.H.length>1){const sel=document.createElement('select');sel.append(...o.H.map((h,j)=>new Option((j?'Harga lain ':'Harga utama ')+rp(h)+' per '+o.u,h)));sel.value=o.h;sel.onchange=()=>{o.h=+sel.value;sum()};w.replaceChildren(sel)}
-const [q,c,d]=e.querySelectorAll('input');q.value=o.q;q.style.cssText='background:#dbeeff;border-color:#8cc4ee;color:#10241c;font-weight:700';q.onfocus=()=>q.select();d.value=o.on?o.d:'';c.checked=o.on;d.disabled=!o.on;
+const [q,c,d]=e.querySelectorAll('input');q.value=o.q;q.id='q'+i;q.parentElement.htmlFor=q.id;const g=document.createElement('div');g.className='qg';q.before(g);
+const tb=(v,l,f)=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.setAttribute('aria-label',l);b.onclick=()=>{q.value=o.q=f(o.q);sum()};return b};
+g.append(tb('−','Kurangi jumlah',n=>Math.max(1,n-1)),q,tb('+','Tambah jumlah',n=>n+1));q.style.cssText='background:#dbeeff;border-color:#8cc4ee;color:#10241c;font-weight:700';q.onfocus=()=>q.select();d.value=o.on?o.d:'';c.checked=o.on;d.disabled=!o.on;
 d.placeholder='Isi manual';const k=document.createElement('button');k.type='button';k.textContent='Diskon Rp2.500';k.style.cssText='display:block;width:100%;margin:4px 0 0;padding:6px;font-size:13px;border:1px solid #8cc4ee;border-radius:8px;box-shadow:none';d.after(k);
 const tanda=()=>{const a=o.on&&o.d==2500;k.style.background=a?'#1769aa':'#dbeeff';k.style.color=a?'#fff':'#10241c';k.setAttribute('aria-pressed',a);d.style.display=o.on?'':'none';k.style.display=o.on?'block':'none'};tanda();
 k.onclick=()=>{o.on=c.checked=true;d.disabled=false;o.d=Math.min(o.h,2500);d.value=o.d;tanda();sum()};
