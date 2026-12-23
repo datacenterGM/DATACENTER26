@@ -50,13 +50,13 @@ h1{font-size:14px!important;padding:3px 12px!important;border-radius:8px}#k{padd
 <input id="b" list="bl" placeholder="Pilih Produk"><datalist id="bl"></datalist>
 <div id="l"></div>
 <input id="c" placeholder="Catatan (opsional)">
-<label><input id="pakai" type="checkbox" style="width:auto"> Kirim juga salinan lewat WhatsApp</label>
+<div style="display:none"><label><input id="pakai" type="checkbox" style="width:auto"> Kirim juga salinan lewat WhatsApp</label>
 <input id="wa" inputmode="tel" readonly placeholder="No. WA 1: belum ada dari kantor">
 <input id="wa2" inputmode="tel" readonly placeholder="No. WA 2: belum ada dari kantor">
-<select id="tuj"><option value="wa">Kirim ke nomor 1</option><option value="wa2">Kirim ke nomor 2</option></select>
+<select id="tuj"><option value="wa">Kirim ke nomor 1</option><option value="wa2">Kirim ke nomor 2</option></select></div>
 
 <dialog id="dbl" style="border:0;border-radius:12px;max-width:300px;text-align:center"><p id="dbt" style="white-space:pre-line;font-size:16px"></p><input id="dbn" type="number" min="1" inputmode="numeric" aria-label="Jumlah tambahan" placeholder="Isi jumlah" style="width:100%;box-sizing:border-box;text-align:center;background:#dbeeff;color:#10241c;margin-bottom:10px"><br><button type="button" id="dby">Tambah</button> <button type="button" style="background:#667" onclick="this.closest('dialog').close()">Batal</button></dialog>
-<dialog id="pop" style="border:0;border-radius:10px;max-width:300px;text-align:center"><p id="pt" style="white-space:pre-line;font-size:18px"></p><button onclick="this.closest('dialog').close()">OK</button></dialog>
+<dialog id="pop" style="border:0;border-radius:10px;max-width:300px;text-align:center"><p id="pt" style="white-space:pre-line;font-size:18px"></p><a id="pw" hidden style="display:none;margin:0 0 10px;padding:10px 16px;border-radius:8px;background:#128c4a;color:#fff;font-weight:700;text-decoration:none">Buka WhatsApp</a><button onclick="this.closest('dialog').close()">OK</button></dialog>
 <footer><b id="tot">Total Rp0</b><div id="st" role="status"></div><button id="k">Kirim ke kantor</button>
 <details><summary id="jr">Riwayat order</summary><div style="display:flex;gap:8px"><input id="df" type="date" aria-label="Tanggal order"><button id="semua" style="width:auto;white-space:nowrap">Semua</button></div><div id="ri"></div><div id="rw" style="max-height:40vh;overflow:auto"></div></details></footer>
 <dialog id="cek" style="width:min(440px,92vw);box-sizing:border-box;border:0;border-radius:14px;padding:16px;box-shadow:0 16px 50px #0005">
@@ -99,7 +99,7 @@ const kunci=()=>$('s').disabled=!!$('s').value;
 if(!new URLSearchParams(location.search).has('ganti'))kunci();
 $('s').onchange=()=>{const v=$('s').value;if(v&&!confirm('HP ini akan dipakai oleh sales '+v+'. Pilihan akan dikunci. Lanjutkan?')){$('s').value=get('s');return}put('s',v);kunci();$('t').value='';$('all').checked=false;toko();sambut()};
 $('wa').onchange=()=>put('wa',$('wa').value);
-$('k').onclick=async()=>{const wa=$($('tuj').value).value.replace(/\D/g,'').replace(/^0/,'62');
+$('k').onclick=async()=>{const wa=($('wa').value||$('wa2').value).replace(/\D/g,'').replace(/^0/,'62');
 const it=O.filter(o=>o.q>0);
 if(!$('s').value||!$('t').value.trim()||!$('p').value||!it.length){$('k').textContent='Lengkapi sales, toko, bayar, barang';setTimeout(()=>$('k').textContent='Kirim ke kantor',2500);return}
 const m=['ORDER '+new Date().toLocaleString('id-ID'),'Sales: '+$('s').value,'Toko: '+$('t').value+(C.some(c=>label(c)==$('t').value)?'':' (TOKO BARU)'),'Bayar: '+$('p').value,'',
@@ -109,11 +109,12 @@ const data={uid:Date.now()+'-'+Math.random().toString(36).slice(2),dibuat:new Da
 H.unshift({data,ok:false});simpan();sambut();O=[];$('t').value=$('c').value=$('p').value='';draw();riwayat();
 $('st').textContent='Order tersimpan di HP, sedang dikirim...';await antre();
 const sampai=H.find(x=>x.data.uid==data.uid).ok;$('st').textContent=sampai?'Order sudah masuk ke aplikasi kantor.':'Belum terkirim. Akan dicoba lagi otomatis.';
-if(!($('pakai').checked&&wa))pop(sampai?'✔ TERKIRIM\nOrder sudah masuk ke kantor.':'⚠ BELUM TERKIRIM\nOrder tersimpan di HP. Jangan input ulang.\nBiarkan aplikasi terbuka, order dikirim otomatis saat ada sinyal.');
-if($('pakai').checked&&wa)location.href='https://wa.me/'+wa+'?text='+encodeURIComponent(m)};
+const url=wa?'https://wa.me/'+wa+'?text='+encodeURIComponent(m+(sampai?'':'\n\n(Belum masuk aplikasi kantor, akan menyusul otomatis. Jangan diinput dobel.)')):'';
+pop(sampai?'✔ TERKIRIM\nOrder sudah masuk ke kantor.':'⚠ BELUM TERKIRIM\nOrder tersimpan di HP. Jangan input ulang.\nBiarkan aplikasi terbuka, order dikirim otomatis saat ada sinyal.',url);
+if(url)location.href=url};
 function cek(t){const d=$('cek');if(d.open)return Promise.resolve(false);$('ct2').textContent=t;d.returnValue='';d.showModal();$('ct2').scrollTop=0;
 return new Promise(ok=>d.addEventListener('close',()=>ok(d.returnValue=='ya'),{once:true}))}
-function pop(t){$('pt').textContent=t;if(!$('pop').open)$('pop').showModal()}
+function pop(t,u){$('pt').textContent=t;const w=$('pw');w.hidden=!u;w.style.display=u?'block':'none';if(u)w.href=u;else w.removeAttribute('href');if(!$('pop').open)$('pop').showModal()}
 let H=[],sibuk=null;try{H=JSON.parse(get('riwayat'))||[]}catch(e){}
 function simpan(){const belum=H.filter(x=>!x.ok),sudah=H.filter(x=>x.ok).slice(0,500);H=H.filter(x=>belum.includes(x)||sudah.includes(x));put('riwayat',JSON.stringify(H))}
 function riwayat(){const n=H.filter(x=>!x.ok).length;$('jr').textContent='Riwayat order ('+H.length+')'+(n?' - '+n+' BELUM terkirim':'');
