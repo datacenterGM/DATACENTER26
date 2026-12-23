@@ -155,4 +155,23 @@ const ambil=()=>fetch('https://gzodtnipurkaijshkeis.supabase.co/rest/v1/master?s
 ambil();addEventListener('online',ambil);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ambil()});
 let ajak;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ajak=e;$('pasang').hidden=false});
 $('pasang').onclick=()=>{ajak.prompt();$('pasang').hidden=true};
-</script></html>
+</script><script>
+// dropdown toko & produk: daftar bawaan (datalist) tidak andal di HP
+['t','b'].forEach(id=>{const i=document.getElementById(id),src=document.getElementById(i.getAttribute('list'));i.removeAttribute('list');i.setAttribute('autocomplete','off');
+const w=document.createElement('div'),a=document.createElement('button'),m=document.createElement('div');w.className='dd';a.type='button';a.className='dda';a.textContent='▼';a.setAttribute('aria-label','Buka daftar');m.className='ddm';m.hidden=true;i.before(w);w.append(i,a,m);
+const tutup=()=>m.hidden=true,buka=semua=>{const q=semua?'':i.value.trim().toLowerCase();
+const r=[...src.options].filter(o=>(o.value+' '+o.label).toLowerCase().includes(q)).map(o=>{const e=document.createElement('div');e.textContent=o.value;if(o.label&&o.label!=o.value){const k=document.createElement('small');k.textContent=o.label;e.append(k)}
+e.onclick=()=>{i.value=o.value;i.blur();tutup();['input','change'].forEach(n=>i.dispatchEvent(new Event(n,{bubbles:true})));tutup()};return e});
+if(!r.length){const e=document.createElement('p');e.textContent=id=='t'?'Tidak ada di daftar. Ketik saja untuk toko baru.':'Produk tidak ditemukan.';r.push(e)}
+m.replaceChildren(...r);m.hidden=false;m.scrollTop=0};
+a.onclick=()=>{if(m.hidden){i.blur();buka(true);w.scrollIntoView({block:'nearest'})}else tutup()};
+i.addEventListener('focus',()=>{buka(true);w.scrollIntoView({block:'start'})});i.addEventListener('click',()=>{if(m.hidden)buka(true)});
+i.addEventListener('input',e=>{if(e.isTrusted||document.activeElement==i)buka()});
+i.addEventListener('keydown',e=>{if(e.key=='Escape'||e.key=='Tab')tutup()});
+document.addEventListener('pointerdown',e=>{if(!w.contains(e.target))tutup()})});
+</script>
+<style>.dd{position:relative;flex:1;min-width:0;width:100%;scroll-margin-top:8px}.dd>input{width:100%;box-sizing:border-box;padding-right:48px}
+.dd>.dda{position:absolute;right:2px;top:0;height:100%;max-height:52px;width:44px;margin:0;padding:0;background:none;border:0;box-shadow:none;color:#14241d;font-size:14px}
+.ddm{position:absolute;left:0;right:0;top:100%;z-index:30;max-height:42vh;overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid #8cc4ee;border-radius:10px;box-shadow:0 10px 28px #0003;text-align:left;color:#14241d}
+.ddm>div{padding:11px 12px;border-bottom:1px solid #e6edea;cursor:pointer;font-size:15px}.ddm>div:active{background:#dbeeff}.ddm small{display:block;color:#5d7268;font-size:12px}.ddm p{margin:0;padding:11px 12px;font-size:13px}</style>
+</html>
