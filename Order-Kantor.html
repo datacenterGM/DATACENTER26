@@ -35,6 +35,8 @@ td button{padding:1px 9px;font-size:11px}
 #rk{border:1px solid #e3ebe8;border-radius:8px}
 #l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}#l .o{display:flow-root;margin:0;min-width:0;overflow-wrap:anywhere}
 #l .o{white-space:normal}
+#rk{display:inline-block;max-width:100%;padding:3px 12px!important;line-height:1.6!important}
+.o:not(.ok)>.kr:first-child span:first-child{color:#d12f2f}
 .kr{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}.kr span:first-child{font-weight:600}
 .kt{flex-wrap:wrap}
 .ki{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr) 12px minmax(0,1fr);gap:8px}.ki span:last-child{text-align:right;font-variant-numeric:tabular-nums}
@@ -642,7 +644,7 @@ if(j){const c=document.createElement('b');c.textContent=j;b.append(c)}b.onclick=
 function tampil(){tombolSales();const a=pilih();
 $('st').textContent=a.length+' order, '+a.filter(o=>o.status=='baru').length+' belum diproses. Diperbarui '+new Date().toLocaleTimeString('id-ID');
 const g={};a.forEach(o=>{const r=g[o.sales]||(g[o.sales]={n:0,t:0});r.n++;r.t+=Number(o.total)});
-$('rk').textContent=Object.entries(g).map(([k,v])=>k+': '+v.n+' order, '+rp(v.t)).concat('TOTAL: '+rp(a.reduce((t,o)=>t+Number(o.total),0))).join('\n');
+const rk=Object.entries(g).map(([k,v])=>k+': '+v.n+' order, '+rp(v.t));if(rk.length!=1)rk.push('TOTAL: '+rp(a.reduce((t,o)=>t+Number(o.total),0)));$('rk').textContent=rk.join('   |   ');
 $('l').replaceChildren(...a.map(o=>{const d=document.createElement('div'),baru=o.status=='baru';d.className='o'+(baru?'':' ok');if(!baru){d.style.opacity=1;d.style.background='#dcefe4'}
 const el=(c,...i)=>{const e=document.createElement('div');e.className=c;e.append(...i);return e},sp=v=>{const e=document.createElement('span');e.textContent=v;return e},w=new Date(o.dibuat),tk=String(o.toko).split('|').map(x=>x.trim()),f=el('kf');
 d.append(el('kr',sp(baru?'BELUM DIPROSES':'✔ SUDAH DIPROSES'),sp(w.toLocaleDateString('id-ID')),sp(w.toLocaleTimeString('id-ID')+' | '+o.sales)),
