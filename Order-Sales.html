@@ -36,6 +36,7 @@ h1{font-size:14px!important;padding:3px 12px!important;border-radius:8px}#k{padd
 <style>#qt.baru{position:relative;cursor:pointer;border-color:#ffc94d;background:rgba(255,201,77,.14);color:#fff;animation:denyut 1.6s ease-in-out infinite}
 @keyframes denyut{50%{box-shadow:0 0 18px 3px rgba(255,201,77,.55)}}
 @media(prefers-reduced-motion:reduce){#qt.baru{animation:none}}</style>
+<style>#l .it .r{align-items:flex-start}#l .it .r>label:first-child{padding-top:6px}#l .it .r>.x{align-self:flex-start;margin-top:23px}</style>
 <div id="lp"><div class="sh"><div>
 <p id="tgl"></p><p id="hai"></p><h2>ORDER SALES</h2>
 <div class="hud"><div class="ct"><span>CUSTOMER ORDER HARI INI</span><span id="net" role="status">LIVE</span></div><p class="num"><b id="jo">0</b>order</p></div>
@@ -81,9 +82,12 @@ e.innerHTML='<div class="nm"><b></b><div></div></div><div class="r"><label>Jumla
 e.querySelector('b').textContent=o.n;const w=e.querySelector('.nm div');w.textContent=rp(o.h)+' per '+o.u;
 if(o.H.length>1){const sel=document.createElement('select');sel.append(...o.H.map((h,j)=>new Option((j?'Harga lain ':'Harga utama ')+rp(h)+' per '+o.u,h)));sel.value=o.h;sel.onchange=()=>{o.h=+sel.value;sum()};w.replaceChildren(sel)}
 const [q,c,d]=e.querySelectorAll('input');q.value=o.q;q.style.cssText='background:#dbeeff;border-color:#8cc4ee;color:#10241c;font-weight:700';q.onfocus=()=>q.select();d.value=o.on?o.d:'';c.checked=o.on;d.disabled=!o.on;
-c.onchange=()=>{o.on=c.checked;d.disabled=!o.on;d.value=o.on?o.d||'':'';sum()};
-q.oninput=()=>{o.q=Math.max(0,+q.value);sum()};d.oninput=()=>{o.d=Math.min(o.h,Math.max(0,+d.value));sum()};
-e.querySelector('button').onclick=()=>{O.splice(i,1);draw()};return e}));sum()}
+d.placeholder='Isi manual';const k=document.createElement('button');k.type='button';k.textContent='Diskon Rp2.500';k.style.cssText='display:block;width:100%;margin:4px 0 0;padding:6px;font-size:13px;border:1px solid #8cc4ee;border-radius:8px;box-shadow:none';d.after(k);
+const tanda=()=>{const a=o.on&&o.d==2500;k.style.background=a?'#1769aa':'#dbeeff';k.style.color=a?'#fff':'#10241c';k.setAttribute('aria-pressed',a)};tanda();
+k.onclick=()=>{o.on=c.checked=true;d.disabled=false;o.d=Math.min(o.h,2500);d.value=o.d;tanda();sum()};
+c.onchange=()=>{o.on=c.checked;d.disabled=!o.on;d.value=o.on?o.d||'':'';tanda();sum()};
+q.oninput=()=>{o.q=Math.max(0,+q.value);sum()};d.oninput=()=>{o.d=Math.min(o.h,Math.max(0,+d.value));tanda();sum()};
+e.querySelector('.x').onclick=()=>{O.splice(i,1);draw()};return e}));sum()}
 $('b').onchange=()=>{const x=P.find(x=>pl(x)==$('b').value);if(!x)return;$('b').value='';const u=x[1]||'satuan',ada=O.find(o=>o.n==x[0]&&o.u==u);
 if(ada){$('dbt').textContent=ada.n+'\nsudah di order (Qty '+ada.q+').\nTambah berapa?';const n=$('dbn');n.value='';$('dby').onclick=()=>{const j=Math.floor(+n.value);if(!(j>0))return n.focus();ada.q+=j;$('dbl').close();draw()};n.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('dby').click()}};$('b').blur();$('dbl').showModal();n.focus();return}
 O.push({n:x[0],u,h:x[2],H:x[3],q:1,on:false,d:DC[x[0]]||0});draw()};
