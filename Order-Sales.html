@@ -156,6 +156,11 @@ ambil();addEventListener('online',ambil);document.addEventListener('visibilitych
 let ajak;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ajak=e;$('pasang').hidden=false});
 $('pasang').onclick=()=>{ajak.prompt();$('pasang').hidden=true};
 </script><script>
+// setelah WhatsApp dibuka, popup ditutup (peringatan BELUM TERKIRIM tetap tampil, tanpa tombol WA)
+{const d=document.getElementById('pop'),w=document.getElementById('pw'),t=document.getElementById('pt');let dibuka=false;
+const selesai=()=>{dibuka=false;w.hidden=true;w.style.display='none';if(t.textContent.startsWith('✔')&&d.open)d.close()};
+w.addEventListener('click',()=>setTimeout(selesai,600));
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(d.open&&!w.hidden)dibuka=true}else if(dibuka)selesai()})}
 // dropdown toko & produk: daftar bawaan (datalist) tidak andal di HP
 ['t','b'].forEach(id=>{const i=document.getElementById(id),src=document.getElementById(i.getAttribute('list'));i.removeAttribute('list');i.setAttribute('autocomplete','off');
 const w=document.createElement('div'),a=document.createElement('button'),m=document.createElement('div');w.className='dd';a.type='button';a.className='dda';a.textContent='▼';a.setAttribute('aria-label','Buka daftar');m.className='ddm';m.hidden=true;i.before(w);w.append(i,a,m);
