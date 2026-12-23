@@ -34,6 +34,12 @@ td button{padding:1px 9px;font-size:11px}
 .o button+button{color:#a32d2d!important;background:#fff!important;border-color:#efd3d3!important}
 #rk{border:1px solid #e3ebe8;border-radius:8px}
 #l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}#l .o{display:flow-root;margin:0;min-width:0;overflow-wrap:anywhere}
+#l .o{white-space:normal}
+.kr{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}.kr span:first-child{font-weight:600}
+.kt{flex-wrap:wrap}
+.ki{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr) 12px minmax(0,1fr);gap:8px}.ki span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.kc{margin-top:4px;white-space:pre-wrap}
+.kf{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:8px}.tot{margin-left:auto;font-weight:600;font-size:13px}
 @media(max-width:900px){#l{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#l{grid-template-columns:minmax(0,1fr)}}
 dialog #es{background:#14633f;border-color:#14633f;color:#fff}
@@ -638,9 +644,14 @@ $('st').textContent=a.length+' order, '+a.filter(o=>o.status=='baru').length+' b
 const g={};a.forEach(o=>{const r=g[o.sales]||(g[o.sales]={n:0,t:0});r.n++;r.t+=Number(o.total)});
 $('rk').textContent=Object.entries(g).map(([k,v])=>k+': '+v.n+' order, '+rp(v.t)).concat('TOTAL: '+rp(a.reduce((t,o)=>t+Number(o.total),0))).join('\n');
 $('l').replaceChildren(...a.map(o=>{const d=document.createElement('div'),baru=o.status=='baru';d.className='o'+(baru?'':' ok');if(!baru){d.style.opacity=1;d.style.background='#dcefe4'}
-d.textContent=[baru?'BELUM DIPROSES':'✔ SUDAH DIPROSES',new Date(o.dibuat).toLocaleString('id-ID')+' | '+o.sales,o.toko+' ('+o.bayar+')',...brg(o).map(b=>'- '+b.nama+': '+b.jumlah+' '+b.satuan+' x '+rp(b.harga)+(b.diskon?' diskon '+rp(b.diskon):'')),'Total '+rp(o.total),o.catatan?'Catatan: '+o.catatan:''].filter(Boolean).join('\n')+'\n';
-if(baru){const b=document.createElement('button');b.textContent='Tandai diproses';b.onclick=async()=>{try{await api('?id=eq.'+o.id,{method:'PATCH',body:'{"status":"diproses"}'});load()}catch(e){$('st').textContent='Gagal menyimpan.'}};d.append(b)}
-const h=document.createElement('button');h.textContent='Hapus order';h.style.cssText='background:#a32d2d;border-color:#a32d2d';h.onclick=()=>hapusOrder(o,h);d.append(h);return d}))}
+const el=(c,...i)=>{const e=document.createElement('div');e.className=c;e.append(...i);return e},sp=v=>{const e=document.createElement('span');e.textContent=v;return e},w=new Date(o.dibuat),tk=String(o.toko).split('|').map(x=>x.trim()),f=el('kf');
+d.append(el('kr',sp(baru?'BELUM DIPROSES':'✔ SUDAH DIPROSES'),sp(w.toLocaleDateString('id-ID')),sp(w.toLocaleTimeString('id-ID')+' | '+o.sales)),
+el('kr kt',sp(tk[0]),sp(tk[1]||''),sp('('+o.bayar+')'),sp(tk.slice(2).join(' | '))),
+...brg(o).map(b=>el('ki',sp('- '+b.nama),sp(b.jumlah+' '+b.satuan),sp('x'),sp(rp(b.harga)+(b.diskon?' diskon '+rp(b.diskon):'')))));
+if(o.catatan)d.append(el('kc',sp('Catatan: '+o.catatan)));
+const tot=sp('Total '+rp(o.total));tot.className='tot';f.append(tot);d.append(f);
+if(baru){const b=document.createElement('button');b.textContent='Tandai diproses';b.onclick=async()=>{try{await api('?id=eq.'+o.id,{method:'PATCH',body:'{"status":"diproses"}'});load()}catch(e){$('st').textContent='Gagal menyimpan.'}};f.insertBefore(b,tot)}
+const h=document.createElement('button');h.textContent='Hapus order';h.style.cssText='background:#a32d2d;border-color:#a32d2d';h.onclick=()=>hapusOrder(o,h);f.insertBefore(h,tot);return d}))}
 // order tidak dibuang dari database, hanya ditandai 'dihapus' dan disembunyikan
 async function hapusOrder(o,h){if(!confirm('Hapus order '+o.toko+' ('+o.sales+'), total '+rp(o.total)+'?'))return;h.disabled=true;
 try{const r=await api('?id=eq.'+o.id,{method:'PATCH',headers:{Prefer:'return=representation'},body:'{"status":"dihapus"}'});if(!(await r.json()).length)throw'tidak ada data yang berubah';A=A.filter(x=>x.id!=o.id);tampil()}
