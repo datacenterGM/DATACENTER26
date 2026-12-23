@@ -98,9 +98,9 @@ $('s').value=get('s');$('wa').value=get('wa');$('wa2').value=get('wa2');$('tuj')
 $('wa2').onchange=()=>put('wa2',$('wa2').value);$('tuj').onchange=()=>put('tuj',$('tuj').value);toko();
 $('all').onchange=toko;
 $('ht').onclick=()=>{const t=$('t');t.value='';t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));t.focus()};
-const kunci=()=>$('s').disabled=!!$('s').value;
+const kunci=()=>$('s').disabled=!!$('s').value&&$('s').value!='GC';
 if(!new URLSearchParams(location.search).has('ganti'))kunci();
-$('s').onchange=()=>{const v=$('s').value;if(v&&!confirm('HP ini akan dipakai oleh sales '+v+'. Pilihan akan dikunci. Lanjutkan?')){$('s').value=get('s');return}put('s',v);kunci();$('t').value='';$('all').checked=false;toko();sambut()};
+$('s').onchange=()=>{const v=$('s').value;if(v&&v!='GC'&&!confirm('HP ini akan dipakai oleh sales '+v+'. Pilihan akan dikunci. Lanjutkan?')){$('s').value=get('s');return}put('s',v);kunci();$('t').value='';$('all').checked=false;toko();sambut()};
 $('wa').onchange=()=>put('wa',$('wa').value);
 $('k').onclick=async()=>{const wa=($('wa').value||$('wa2').value).replace(/\D/g,'').replace(/^0/,'62');
 const it=O.filter(o=>o.q>0);
