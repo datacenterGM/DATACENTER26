@@ -83,7 +83,7 @@ e.querySelector('b').textContent=o.n;const w=e.querySelector('.nm div');w.textCo
 if(o.H.length>1){const sel=document.createElement('select');sel.append(...o.H.map((h,j)=>new Option((j?'Harga lain ':'Harga utama ')+rp(h)+' per '+o.u,h)));sel.value=o.h;sel.onchange=()=>{o.h=+sel.value;sum()};w.replaceChildren(sel)}
 const [q,c,d]=e.querySelectorAll('input');q.value=o.q;q.style.cssText='background:#dbeeff;border-color:#8cc4ee;color:#10241c;font-weight:700';q.onfocus=()=>q.select();d.value=o.on?o.d:'';c.checked=o.on;d.disabled=!o.on;
 d.placeholder='Isi manual';const k=document.createElement('button');k.type='button';k.textContent='Diskon Rp2.500';k.style.cssText='display:block;width:100%;margin:4px 0 0;padding:6px;font-size:13px;border:1px solid #8cc4ee;border-radius:8px;box-shadow:none';d.after(k);
-const tanda=()=>{const a=o.on&&o.d==2500;k.style.background=a?'#1769aa':'#dbeeff';k.style.color=a?'#fff':'#10241c';k.setAttribute('aria-pressed',a)};tanda();
+const tanda=()=>{const a=o.on&&o.d==2500;k.style.background=a?'#1769aa':'#dbeeff';k.style.color=a?'#fff':'#10241c';k.setAttribute('aria-pressed',a);d.style.display=o.on?'':'none';k.style.display=o.on?'block':'none'};tanda();
 k.onclick=()=>{o.on=c.checked=true;d.disabled=false;o.d=Math.min(o.h,2500);d.value=o.d;tanda();sum()};
 c.onchange=()=>{o.on=c.checked;d.disabled=!o.on;d.value=o.on?o.d||'':'';tanda();sum()};
 q.oninput=()=>{o.q=Math.max(0,+q.value);sum()};d.oninput=()=>{o.d=Math.min(o.h,Math.max(0,+d.value));tanda();sum()};
