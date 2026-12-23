@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order Masuk</title>
+<!DOCTYPE html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order Kantor</title><link rel="manifest" href="manifest-kantor.json"><meta name="theme-color" content="#0b4d34"><link rel="apple-touch-icon" href="icon-kantor-192.png">
 <style>*{box-sizing:border-box}body{font:15px/1.5 system-ui,"Segoe UI",sans-serif;margin:0 auto;padding:0 20px 32px;background:#eef2f0;color:#14241d}[hidden]{display:none!important}
 h1{margin:0 -20px;padding:6px 20px;background:#0b4d34;color:#fff;font-size:16px}
 nav{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid #cfdcd5;margin-bottom:16px}nav button{background:none;color:#4a6257;border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 18px;margin:0 0 -2px;white-space:nowrap;font-weight:600}nav .on{color:#0b4d34;border-bottom-color:#c77700}
@@ -33,16 +33,19 @@ td button{padding:1px 9px;font-size:11px}
 .o.ok{border-color:#e3ebe8;border-left-color:#10b981;background:#f3faf7!important}
 .o button+button{color:#a32d2d!important;background:#fff!important;border-color:#efd3d3!important}
 #rk{border:1px solid #e3ebe8;border-radius:8px}
-#l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}#l .o{display:flow-root;margin:0;min-width:0;overflow-wrap:anywhere}
+#l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}#l .o{display:flow-root;margin:0;min-width:0;overflow-wrap:anywhere}
 #l .o{white-space:normal}
 #rk{display:inline-block;max-width:100%;padding:3px 12px!important;line-height:1.6!important}
 .o:not(.ok)>.kr:first-child span:first-child{color:#d12f2f}
 .kr{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}.kr span:first-child{font-weight:600}
 .kt{flex-wrap:wrap}
-.ki{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr) 12px minmax(0,1fr);gap:8px}.ki span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.ki{display:grid;grid-template-columns:minmax(0,1fr) 9ch 11ch 10ch 12ch;gap:8px;padding:3px 0;border-bottom:1px solid #e8eeec;font-size:13px}
+.ki span{font-variant-numeric:tabular-nums}.ki span:nth-child(n+2){text-align:right;white-space:nowrap}.ki span:nth-child(2){font-weight:700}.ki span:nth-child(4){color:#d12f2f}
+.ki.kh{font-size:11px;color:#6b7f8a}.ki.kh span{font-weight:500;color:inherit}
+@media(max-width:520px){.ki{grid-template-columns:minmax(0,1fr) 6ch 9ch 8ch 10ch;gap:4px;font-size:11px}.ki span:nth-child(2){white-space:normal}}
 .kc{margin-top:4px;white-space:pre-wrap}
 .kf{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:8px}.tot{margin-left:auto;font-weight:600;font-size:13px}
-@media(max-width:900px){#l{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){#l{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){#l{grid-template-columns:minmax(0,1fr)}}
 dialog #es{background:#14633f;border-color:#14633f;color:#fff}
 dialog #eh,dialog #eb{color:#fff}
@@ -649,7 +652,8 @@ $('l').replaceChildren(...a.map(o=>{const d=document.createElement('div'),baru=o
 const el=(c,...i)=>{const e=document.createElement('div');e.className=c;e.append(...i);return e},sp=v=>{const e=document.createElement('span');e.textContent=v;return e},w=new Date(o.dibuat),tk=String(o.toko).split('|').map(x=>x.trim()),f=el('kf');
 d.append(el('kr',sp(baru?'BELUM DIPROSES':'✔ SUDAH DIPROSES'),sp(w.toLocaleDateString('id-ID')),sp(w.toLocaleTimeString('id-ID')+' | '+o.sales)),
 el('kr kt',sp(tk[0]),sp(tk[1]||''),sp('('+o.bayar+')'),sp(tk.slice(2).join(' | '))),
-...brg(o).map(b=>el('ki',sp('- '+b.nama),sp(b.jumlah+' '+b.satuan),sp('x'),sp(rp(b.harga)+(b.diskon?' diskon '+rp(b.diskon):'')))));
+el('ki kh',sp('Barang'),sp('Qty'),sp('Harga'),sp('Diskon/sat'),sp('Jumlah')),
+...brg(o).map(b=>el('ki',sp(b.nama),sp(b.jumlah+' '+b.satuan),sp(rp(b.harga)),sp(+b.diskon?'-'+rp(b.diskon):'-'),sp(rp(b.jumlah*(b.harga-(+b.diskon||0)))))));
 if(o.catatan)d.append(el('kc',sp('Catatan: '+o.catatan)));
 const tot=sp('Total '+rp(o.total));tot.className='tot';f.append(tot);d.append(f);
 if(baru){const b=document.createElement('button');b.textContent='Tandai diproses';b.onclick=async()=>{try{await api('?id=eq.'+o.id,{method:'PATCH',body:'{"status":"diproses"}'});load()}catch(e){$('st').textContent='Gagal menyimpan.'}};f.insertBefore(b,tot)}
