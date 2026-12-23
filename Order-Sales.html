@@ -36,7 +36,7 @@ h1{font-size:14px!important;padding:3px 12px!important;border-radius:8px}#k{padd
 <div id="lp"><div class="sh"><div>
 <p id="tgl"></p><p id="hai"></p><h2>ORDER SALES</h2>
 <div class="hud"><div class="ct"><span>CUSTOMER ORDER HARI INI</span><span id="net" role="status">LIVE</span></div><p class="num"><b id="jo">0</b>order</p></div>
-<p class="qt">✨ Setiap kunjungan adalah peluang. Semangat!</p></div>
+<p class="qt" id="qt">✨ Setiap kunjungan adalah peluang. Semangat!</p></div>
 <div><button id="go">⚡ Mulai Order</button><p class="pl">atau <button id="pasang" hidden>pasang di layar utama</button> untuk akses cepat</p><p class="brand">Gajah Mas sales order application</p></div></div></div>
 <div class="hd"><h1><button type="button" id="home" aria-label="Kembali ke halaman awal">‹ Order Sales</button></h1><select id="s"><option value="">Pilih sales</option><option>RAJU</option><option>JOSSY</option><option>HAFID</option><option>GC</option></select></div>
 <div style="display:flex;gap:8px;align-items:center"><input id="t" list="tl" placeholder="Klik Pilih Toko/tulis Baru"><button type="button" id="ht" class="x" aria-label="Hapus nama toko" style="padding:8px 14px">✕</button></div><datalist id="tl"></datalist>
@@ -132,7 +132,8 @@ $('home').onclick=()=>{sambut();$('lp').hidden=false;$('lp').scrollTop=0};
 riwayat();antre();document.addEventListener('visibilitychange',sambut);addEventListener('online',antre);setInterval(antre,60000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
-function pakai(M){['wa','wa2'].forEach((k,i)=>{const n=(M.wa&&M.wa[i])||'';$(k).value=n;$(k).readOnly=true;put(k,n)});
+function pakai(M){$('qt').textContent='✨ '+((M.kata&&M.kata[0])||'Setiap kunjungan adalah peluang. Semangat!');
+['wa','wa2'].forEach((k,i)=>{const n=(M.wa&&M.wa[i])||'';$(k).value=n;$(k).readOnly=true;put(k,n)});
 if(M.produk&&M.produk.length){P.splice(0,P.length,...M.produk);Object.keys(DC).forEach(k=>delete DC[k]);M.produk.forEach(x=>{if(x[4])DC[x[0]]=x[4]});barang()}
 if(M.customer&&M.customer.length){C.splice(0,C.length,...M.customer);toko();sambut()}}
 try{pakai(JSON.parse(get('master'))||{})}catch(e){}
