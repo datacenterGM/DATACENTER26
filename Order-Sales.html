@@ -54,6 +54,7 @@ h1{font-size:14px!important;padding:3px 12px!important;border-radius:8px}#k{padd
 <input id="wa2" inputmode="tel" readonly placeholder="No. WA 2: belum ada dari kantor">
 <select id="tuj"><option value="wa">Kirim ke nomor 1</option><option value="wa2">Kirim ke nomor 2</option></select>
 
+<dialog id="dbl" style="border:0;border-radius:12px;max-width:300px;text-align:center"><p id="dbt" style="white-space:pre-line;font-size:16px"></p><button type="button" id="dby">Ya, tambah 1</button> <button type="button" style="background:#667" onclick="this.closest('dialog').close()">Tidak</button></dialog>
 <dialog id="pop" style="border:0;border-radius:10px;max-width:300px;text-align:center"><p id="pt" style="white-space:pre-line;font-size:18px"></p><button onclick="this.closest('dialog').close()">OK</button></dialog>
 <footer><b id="tot">Total Rp0</b><div id="st" role="status"></div><button id="k">Kirim ke kantor</button>
 <details><summary id="jr">Riwayat order</summary><div style="display:flex;gap:8px"><input id="df" type="date" aria-label="Tanggal order"><button id="semua" style="width:auto;white-space:nowrap">Semua</button></div><div id="ri"></div><div id="rw" style="max-height:40vh;overflow:auto"></div></details></footer>
@@ -83,7 +84,9 @@ const [q,c,d]=e.querySelectorAll('input');q.value=o.q;d.value=o.on?o.d:'';c.chec
 c.onchange=()=>{o.on=c.checked;d.disabled=!o.on;d.value=o.on?o.d||'':'';sum()};
 q.oninput=()=>{o.q=Math.max(0,+q.value);sum()};d.oninput=()=>{o.d=Math.min(o.h,Math.max(0,+d.value));sum()};
 e.querySelector('button').onclick=()=>{O.splice(i,1);draw()};return e}));sum()}
-$('b').onchange=()=>{const x=P.find(x=>pl(x)==$('b').value);if(!x)return;O.push({n:x[0],u:x[1]||'satuan',h:x[2],H:x[3],q:1,on:false,d:DC[x[0]]||0});$('b').value='';draw()};
+$('b').onchange=()=>{const x=P.find(x=>pl(x)==$('b').value);if(!x)return;$('b').value='';const u=x[1]||'satuan',ada=O.find(o=>o.n==x[0]&&o.u==u);
+if(ada){$('dbt').textContent=ada.n+'\nsudah di order (Qty '+ada.q+').\nTambah Qty?';$('dby').onclick=()=>{ada.q++;$('dbl').close();draw()};$('b').blur();$('dbl').showModal();return}
+O.push({n:x[0],u,h:x[2],H:x[3],q:1,on:false,d:DC[x[0]]||0});draw()};
 $('s').value=get('s');$('wa').value=get('wa');$('wa2').value=get('wa2');$('tuj').value=get('tuj')||'wa';
 $('wa2').onchange=()=>put('wa2',$('wa2').value);$('tuj').onchange=()=>put('tuj',$('tuj').value);toko();
 $('all').onchange=toko;
